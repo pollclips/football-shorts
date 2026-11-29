@@ -1033,5 +1033,22 @@
     ],
     "match": 564762,
     "title": "What happened to Real Madrid? Real Madrid 1–2 Alavés #Shorts"
+  },
+  {
+    "date": "2026-11-29",
+    "pub": "2026-11-29",
+    "slot": "13",
+    "kind": "quiz",
+    "angle": "quiz",
+    "tpl": "fewest_conceded",
+    "tpl2": "qt_b",
+    "teams": [
+      57,
+      81,
+      78,
+      5
+    ],
+    "match": null,
+    "title": "Only real fans get this right: Which club has conceded the fewest goals? #Shorts"
   }
 ]
