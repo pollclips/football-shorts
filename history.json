@@ -1018,5 +1018,20 @@
     ],
     "match": null,
     "title": "Guess before the timer ends ⏱️ Which club has the best goal difference? #Shorts"
+  },
+  {
+    "date": "2026-11-28",
+    "pub": "2026-11-28",
+    "slot": "23",
+    "kind": "recap",
+    "angle": "big_loss",
+    "tpl": "bl4",
+    "tpl2": null,
+    "teams": [
+      86,
+      263
+    ],
+    "match": 564762,
+    "title": "What happened to Real Madrid? Real Madrid 1–2 Alavés #Shorts"
   }
 ]
