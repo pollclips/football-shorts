@@ -1082,5 +1082,20 @@
     ],
     "match": null,
     "title": "99% get this wrong: which club has won the most games? #Shorts"
+  },
+  {
+    "date": "2026-11-29",
+    "pub": "2026-11-30",
+    "slot": "23",
+    "kind": "recap",
+    "angle": "big_game",
+    "tpl": "bg1",
+    "tpl2": null,
+    "teams": [
+      57,
+      65
+    ],
+    "match": 560654,
+    "title": "Arsenal 2–2 Man City | Premier League #Shorts"
   }
 ]
