@@ -1097,5 +1097,22 @@
     ],
     "match": 560654,
     "title": "Arsenal 2–2 Man City | Premier League #Shorts"
+  },
+  {
+    "date": "2026-12-01",
+    "pub": "2026-12-01",
+    "slot": "23",
+    "kind": "quiz",
+    "angle": "quiz",
+    "tpl": "most_conceded",
+    "tpl2": "qt_f",
+    "teams": [
+      98,
+      73,
+      67,
+      524
+    ],
+    "match": null,
+    "title": "Milan vs Tottenham… which club has conceded the most goals? #Shorts"
   }
 ]
