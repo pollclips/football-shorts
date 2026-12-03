@@ -1,14 +1,5 @@
 [
   {
-    "date": "2026-10-17",
-    "angle": "perfect_run",
-    "teams": [
-      65,
-      349
-    ],
-    "title": "Man City: 7 from 7 🔥 Can anyone stop them? #Shorts"
-  },
-  {
     "date": "2026-10-18",
     "angle": "thrashing",
     "teams": [
@@ -1131,5 +1122,20 @@
     ],
     "match": null,
     "title": "Football quiz: which club has scored the most goals? 🤔 #Shorts"
+  },
+  {
+    "date": "2026-12-02",
+    "pub": "2026-12-02",
+    "slot": "23",
+    "kind": "recap",
+    "angle": "big_loss",
+    "tpl": "bl1",
+    "tpl2": null,
+    "teams": [
+      67,
+      66
+    ],
+    "match": 560670,
+    "title": "Man United lose to Newcastle 😳 #Shorts"
   }
 ]
