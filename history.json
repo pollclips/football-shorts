@@ -1,14 +1,5 @@
 [
   {
-    "date": "2026-10-18",
-    "angle": "thrashing",
-    "teams": [
-      397,
-      354
-    ],
-    "title": "Brighton 5–0 Crystal Palace: what a statement 💥 #Shorts"
-  },
-  {
     "date": "2026-10-19",
     "angle": "first_win",
     "teams": [
@@ -1137,5 +1128,22 @@
     ],
     "match": 560670,
     "title": "Man United lose to Newcastle 😳 #Shorts"
+  },
+  {
+    "date": "2026-12-03",
+    "pub": "2026-12-03",
+    "slot": "13",
+    "kind": "quiz",
+    "angle": "quiz",
+    "tpl": "fewest_conceded",
+    "tpl2": "qt_c",
+    "teams": [
+      73,
+      81,
+      57,
+      64
+    ],
+    "match": null,
+    "title": "Can you guess? Which club has conceded the fewest goals? #Shorts"
   }
 ]
