@@ -1,14 +1,5 @@
 [
   {
-    "date": "2026-10-20",
-    "angle": "thrashing",
-    "teams": [
-      100,
-      7509
-    ],
-    "title": "Roma 4–0 Sl. Bratislava: what a statement 💥 #Shorts"
-  },
-  {
     "date": "2026-10-21",
     "angle": "upset",
     "teams": [
@@ -1151,5 +1142,22 @@
     ],
     "match": 564857,
     "title": "Barcelona vs Atlético: who won the big one? #Shorts"
+  },
+  {
+    "date": "2026-12-04",
+    "pub": "2026-12-04",
+    "slot": "13",
+    "kind": "quiz",
+    "angle": "quiz",
+    "tpl": "best_gd",
+    "tpl2": "qt_d",
+    "teams": [
+      98,
+      57,
+      524,
+      78
+    ],
+    "match": null,
+    "title": "99% get this wrong: which club has the best goal difference? #Shorts"
   }
 ]
