@@ -1,14 +1,5 @@
 [
   {
-    "date": "2026-10-19",
-    "angle": "first_win",
-    "teams": [
-      73,
-      1076
-    ],
-    "title": "Tottenham finally win! First victory after 7 games #Shorts"
-  },
-  {
     "date": "2026-10-20",
     "angle": "thrashing",
     "teams": [
@@ -1145,5 +1136,20 @@
     ],
     "match": null,
     "title": "Can you guess? Which club has conceded the fewest goals? #Shorts"
+  },
+  {
+    "date": "2026-12-02",
+    "pub": "2026-12-03",
+    "slot": "23",
+    "kind": "recap",
+    "angle": "big_game",
+    "tpl": "bg3",
+    "tpl2": null,
+    "teams": [
+      81,
+      78
+    ],
+    "match": 564857,
+    "title": "Barcelona vs Atlético: who won the big one? #Shorts"
   }
 ]
