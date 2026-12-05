@@ -1,14 +1,5 @@
 [
   {
-    "date": "2026-10-21",
-    "angle": "upset",
-    "teams": [
-      498,
-      2016
-    ],
-    "title": "SHOCK: LASK beat Sporting CP 3–2 😳 #Shorts"
-  },
-  {
     "date": "2026-10-22",
     "angle": "title_race",
     "teams": [
@@ -1159,5 +1150,20 @@
     ],
     "match": null,
     "title": "99% get this wrong: which club has the best goal difference? #Shorts"
+  },
+  {
+    "date": "2026-12-04",
+    "pub": "2026-12-04",
+    "slot": "23",
+    "kind": "recap",
+    "angle": "leader",
+    "tpl": "ld2",
+    "tpl2": null,
+    "teams": [
+      5,
+      29
+    ],
+    "match": 565882,
+    "title": "Bayern are still top: 1–0 vs SC Paderborn #Shorts"
   }
 ]
