@@ -1,14 +1,5 @@
 [
   {
-    "date": "2026-10-22",
-    "angle": "title_race",
-    "teams": [
-      65,
-      57
-    ],
-    "title": "Premier League title race: Man City 3 points clear 🏆 #Shorts"
-  },
-  {
     "date": "2026-10-23",
     "angle": "first_win",
     "teams": [
@@ -1165,5 +1156,22 @@
     ],
     "match": 565882,
     "title": "Bayern are still top: 1–0 vs SC Paderborn #Shorts"
+  },
+  {
+    "date": "2026-12-05",
+    "pub": "2026-12-05",
+    "slot": "13",
+    "kind": "quiz",
+    "angle": "quiz",
+    "tpl": "most_conceded",
+    "tpl2": "qt_e",
+    "teams": [
+      109,
+      67,
+      113,
+      108
+    ],
+    "match": null,
+    "title": "Guess before the timer ends ⏱️ Which club has conceded the most goals? #Shorts"
   }
 ]
