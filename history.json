@@ -1,17 +1,5 @@
 [
   {
-    "date": "2026-10-24",
-    "pub": "2026-10-24",
-    "slot": "22",
-    "angle": "title_race",
-    "teams": [
-      4,
-      5
-    ],
-    "match": null,
-    "title": "Bundesliga title race: Dortmund 3 points clear 🏆 #Shorts"
-  },
-  {
     "date": "2026-10-23",
     "pub": "2026-10-25",
     "slot": "13",
@@ -1179,5 +1167,22 @@
     ],
     "match": 560676,
     "title": "Full-time: Chelsea 3–0 Liverpool #Shorts"
+  },
+  {
+    "date": "2026-12-06",
+    "pub": "2026-12-06",
+    "slot": "13",
+    "kind": "quiz",
+    "angle": "quiz",
+    "tpl": "most_draws",
+    "tpl2": "qt_c",
+    "teams": [
+      78,
+      5,
+      108,
+      4
+    ],
+    "match": null,
+    "title": "Can you guess? Which club has drawn the most games? #Shorts"
   }
 ]
