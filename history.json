@@ -1,14 +1,5 @@
 [
   {
-    "date": "2026-10-23",
-    "angle": "first_win",
-    "teams": [
-      10,
-      18
-    ],
-    "title": "M'gladbach finally win! First victory after 7 games #Shorts"
-  },
-  {
     "date": "2026-10-24",
     "pub": "2026-10-24",
     "slot": "22",
@@ -1173,5 +1164,20 @@
     ],
     "match": null,
     "title": "Guess before the timer ends ⏱️ Which club has conceded the most goals? #Shorts"
+  },
+  {
+    "date": "2026-12-05",
+    "pub": "2026-12-05",
+    "slot": "23",
+    "kind": "recap",
+    "angle": "big_game",
+    "tpl": "bg2",
+    "tpl2": null,
+    "teams": [
+      61,
+      64
+    ],
+    "match": 560676,
+    "title": "Full-time: Chelsea 3–0 Liverpool #Shorts"
   }
 ]
