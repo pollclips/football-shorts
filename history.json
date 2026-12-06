@@ -1,17 +1,5 @@
 [
   {
-    "date": "2026-10-23",
-    "pub": "2026-10-25",
-    "slot": "13",
-    "angle": "comeback",
-    "teams": [
-      512,
-      522
-    ],
-    "match": 559654,
-    "title": "Nice come from behind to beat Brest 2–1 🔥 #Shorts"
-  },
-  {
     "date": "2026-10-24",
     "pub": "2026-10-25",
     "slot": "22",
@@ -1184,5 +1172,20 @@
     ],
     "match": null,
     "title": "Can you guess? Which club has drawn the most games? #Shorts"
+  },
+  {
+    "date": "2026-12-06",
+    "pub": "2026-12-06",
+    "slot": "23",
+    "kind": "recap",
+    "angle": "big_game",
+    "tpl": "bg1",
+    "tpl2": null,
+    "teams": [
+      73,
+      57
+    ],
+    "match": 560672,
+    "title": "Tottenham 1–1 Arsenal | Premier League #Shorts"
   }
 ]
