@@ -1,17 +1,5 @@
 [
   {
-    "date": "2026-10-24",
-    "pub": "2026-10-25",
-    "slot": "22",
-    "angle": "upset",
-    "teams": [
-      61,
-      73
-    ],
-    "match": 560617,
-    "title": "SHOCK: Tottenham beat Chelsea 2–0 😳 #Shorts"
-  },
-  {
     "date": "2026-10-25",
     "pub": "2026-10-26",
     "slot": "22",
@@ -1187,5 +1175,22 @@
     ],
     "match": 560672,
     "title": "Tottenham 1–1 Arsenal | Premier League #Shorts"
+  },
+  {
+    "date": "2026-12-07",
+    "pub": "2026-12-07",
+    "slot": "13",
+    "kind": "quiz",
+    "angle": "quiz",
+    "tpl": "most_points",
+    "tpl2": "qt_b",
+    "teams": [
+      65,
+      61,
+      67,
+      78
+    ],
+    "match": null,
+    "title": "Only real fans get this right: Which club has the most points? #Shorts"
   }
 ]
