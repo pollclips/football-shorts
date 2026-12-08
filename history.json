@@ -1,17 +1,5 @@
 [
   {
-    "date": "2026-10-25",
-    "pub": "2026-10-27",
-    "slot": "13",
-    "angle": "thrashing",
-    "teams": [
-      77,
-      82
-    ],
-    "match": 564720,
-    "title": "Athletic 4–0 Getafe: what a statement 💥 #Shorts"
-  },
-  {
     "date": "2026-10-27",
     "pub": "2026-10-27",
     "slot": "22",
@@ -1195,5 +1183,22 @@
     ],
     "match": 564775,
     "title": "Full-time: Athletic 1–1 Real Madrid #Shorts"
+  },
+  {
+    "date": "2026-12-08",
+    "pub": "2026-12-08",
+    "slot": "13",
+    "kind": "quiz",
+    "angle": "quiz",
+    "tpl": "most_wins",
+    "tpl2": "qt_f",
+    "teams": [
+      98,
+      61,
+      78,
+      64
+    ],
+    "match": null,
+    "title": "Milan vs Chelsea… which club has won the most games? #Shorts"
   }
 ]
