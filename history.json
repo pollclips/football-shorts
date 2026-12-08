@@ -1,18 +1,6 @@
 [
   {
     "date": "2026-10-27",
-    "pub": "2026-10-27",
-    "slot": "22",
-    "angle": "thrashing",
-    "teams": [
-      471,
-      110
-    ],
-    "match": 558556,
-    "title": "Lazio 6–2 Sassuolo: what a statement 💥 #Shorts"
-  },
-  {
-    "date": "2026-10-27",
     "pub": "2026-10-28",
     "slot": "13",
     "angle": "comeback",
@@ -1200,5 +1188,20 @@
     ],
     "match": null,
     "title": "Milan vs Chelsea… which club has won the most games? #Shorts"
+  },
+  {
+    "date": "2026-12-08",
+    "pub": "2026-12-08",
+    "slot": "23",
+    "kind": "recap",
+    "angle": "big_loss",
+    "tpl": "bl4",
+    "tpl2": null,
+    "teams": [
+      5,
+      930
+    ],
+    "match": 575417,
+    "title": "What happened to Bayern? Bayern 3–5 Slavia Praha #Shorts"
   }
 ]
