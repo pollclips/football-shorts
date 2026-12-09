@@ -1,17 +1,5 @@
 [
   {
-    "date": "2026-10-27",
-    "pub": "2026-10-28",
-    "slot": "13",
-    "angle": "comeback",
-    "teams": [
-      586,
-      7397
-    ],
-    "match": 558557,
-    "title": "Como 1907 come from behind to beat Torino 3–1 🔥 #Shorts"
-  },
-  {
     "date": "2026-10-28",
     "pub": "2026-10-28",
     "slot": "22",
@@ -1203,5 +1191,22 @@
     ],
     "match": 575417,
     "title": "What happened to Bayern? Bayern 3–5 Slavia Praha #Shorts"
+  },
+  {
+    "date": "2026-12-09",
+    "pub": "2026-12-09",
+    "slot": "13",
+    "kind": "quiz",
+    "angle": "quiz",
+    "tpl": "fewest_lost",
+    "tpl2": "qt_a",
+    "teams": [
+      4,
+      109,
+      61,
+      58
+    ],
+    "match": null,
+    "title": "Football quiz: which club has lost the fewest games? 🤔 #Shorts"
   }
 ]
