@@ -1,18 +1,6 @@
 [
   {
     "date": "2026-10-28",
-    "pub": "2026-10-28",
-    "slot": "22",
-    "angle": "comeback",
-    "teams": [
-      98,
-      103
-    ],
-    "match": 558549,
-    "title": "Bologna come from behind to beat Milan 4–2 🔥 #Shorts"
-  },
-  {
-    "date": "2026-10-28",
     "pub": "2026-10-29",
     "slot": "13",
     "angle": "leader",
@@ -1208,5 +1196,20 @@
     ],
     "match": null,
     "title": "Football quiz: which club has lost the fewest games? 🤔 #Shorts"
+  },
+  {
+    "date": "2026-12-09",
+    "pub": "2026-12-09",
+    "slot": "23",
+    "kind": "recap",
+    "angle": "big_loss",
+    "tpl": "bl3",
+    "tpl2": null,
+    "teams": [
+      64,
+      503
+    ],
+    "match": 575295,
+    "title": "Nobody saw this coming: Liverpool beaten by Porto #Shorts"
   }
 ]
