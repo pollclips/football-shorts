@@ -1,0 +1,1099 @@
+{
+  "story": {
+    "scenes": [
+      {
+        "type": "map",
+        "zoom": true,
+        "lat": 59.879,
+        "lon": 8.594,
+        "place": "Rjukan",
+        "country": "Norway",
+        "badge": "IN THIS TOWN...",
+        "say": [
+          [
+            [
+              "This",
+              "This"
+            ],
+            [
+              "town",
+              "town"
+            ],
+            [
+              "gets",
+              "gets"
+            ],
+            [
+              "no",
+              "no"
+            ],
+            [
+              "direct",
+              "direct"
+            ],
+            [
+              "sun",
+              "sun"
+            ],
+            [
+              "for",
+              "for"
+            ],
+            [
+              "months",
+              "months"
+            ]
+          ]
+        ],
+        "min_dur": 3.8,
+        "captions": false,
+        "lines": [
+          {
+            "t0": 0.18,
+            "t1": 3.26,
+            "words": [
+              [
+                "This",
+                0.23,
+                0.596
+              ],
+              [
+                "town",
+                0.596,
+                0.962
+              ],
+              [
+                "gets",
+                0.962,
+                1.329
+              ],
+              [
+                "no",
+                1.329,
+                1.573
+              ],
+              [
+                "direct",
+                1.573,
+                2.061
+              ],
+              [
+                "sun",
+                2.061,
+                2.366
+              ],
+              [
+                "for",
+                2.366,
+                2.672
+              ],
+              [
+                "months",
+                2.672,
+                3.16
+              ]
+            ]
+          }
+        ],
+        "dur": 3.8
+      },
+      {
+        "type": "map",
+        "zoom": false,
+        "lat": 59.879,
+        "lon": 8.594,
+        "place": "Rjukan",
+        "country": "Norway",
+        "span": 9.0,
+        "say": [
+          [
+            [
+              "In",
+              "In"
+            ],
+            [
+              "this",
+              "this"
+            ],
+            [
+              "town,",
+              "town,"
+            ],
+            [
+              "Rjukan",
+              "Rjukan"
+            ],
+            [
+              "in",
+              "in"
+            ],
+            [
+              "Norway,",
+              "Norway,"
+            ],
+            [
+              "steep",
+              "steep"
+            ],
+            [
+              "mountains",
+              "mountains"
+            ],
+            [
+              "block",
+              "block"
+            ],
+            [
+              "the",
+              "the"
+            ],
+            [
+              "sun",
+              "sun"
+            ],
+            [
+              "for",
+              "for"
+            ],
+            [
+              "about",
+              "about"
+            ],
+            [
+              "six",
+              "six"
+            ],
+            [
+              "months",
+              "months"
+            ],
+            [
+              "every",
+              "every"
+            ],
+            [
+              "year.",
+              "year."
+            ]
+          ]
+        ],
+        "min_dur": 3.0,
+        "captions": false,
+        "lines": [
+          {
+            "t0": 0.18,
+            "t1": 6.5,
+            "words": [
+              [
+                "In",
+                0.23,
+                0.45
+              ],
+              [
+                "this",
+                0.45,
+                0.781
+              ],
+              [
+                "town,",
+                0.781,
+                1.167
+              ],
+              [
+                "Rjukan",
+                1.167,
+                1.607
+              ],
+              [
+                "in",
+                1.607,
+                1.828
+              ],
+              [
+                "Norway,",
+                1.828,
+                2.323
+              ],
+              [
+                "steep",
+                2.323,
+                2.709
+              ],
+              [
+                "mountains",
+                2.709,
+                3.315
+              ],
+              [
+                "block",
+                3.315,
+                3.701
+              ],
+              [
+                "the",
+                3.701,
+                3.976
+              ],
+              [
+                "sun",
+                3.976,
+                4.252
+              ],
+              [
+                "for",
+                4.252,
+                4.527
+              ],
+              [
+                "about",
+                4.527,
+                4.913
+              ],
+              [
+                "six",
+                4.913,
+                5.188
+              ],
+              [
+                "months",
+                5.188,
+                5.629
+              ],
+              [
+                "every",
+                5.629,
+                6.014
+              ],
+              [
+                "year.",
+                6.014,
+                6.4
+              ]
+            ]
+          }
+        ],
+        "dur": 6.9
+      },
+      {
+        "type": "fact",
+        "emoji": "🪞",
+        "say": [
+          [
+            [
+              "In",
+              "In"
+            ],
+            [
+              "1913,",
+              "1913,"
+            ],
+            [
+              "the",
+              "the"
+            ],
+            [
+              "town's",
+              "town's"
+            ],
+            [
+              "founder",
+              "founder"
+            ],
+            [
+              "Sam",
+              "Sam"
+            ],
+            [
+              "Eyde",
+              "Eyde"
+            ],
+            [
+              "came",
+              "came"
+            ],
+            [
+              "up",
+              "up"
+            ],
+            [
+              "with",
+              "with"
+            ],
+            [
+              "an",
+              "an"
+            ],
+            [
+              "idea:",
+              "idea:"
+            ],
+            [
+              "a",
+              "a"
+            ],
+            [
+              "giant",
+              "giant"
+            ],
+            [
+              "mirror",
+              "mirror"
+            ],
+            [
+              "on",
+              "on"
+            ],
+            [
+              "the",
+              "the"
+            ],
+            [
+              "mountain.",
+              "mountain."
+            ]
+          ]
+        ],
+        "captions": false,
+        "lines": [
+          {
+            "t0": 0.18,
+            "t1": 6.86,
+            "words": [
+              [
+                "In",
+                0.23,
+                0.47
+              ],
+              [
+                "1913,",
+                0.47,
+                0.889
+              ],
+              [
+                "the",
+                0.889,
+                1.189
+              ],
+              [
+                "town's",
+                1.189,
+                1.668
+              ],
+              [
+                "founder",
+                1.668,
+                2.207
+              ],
+              [
+                "Sam",
+                2.207,
+                2.507
+              ],
+              [
+                "Eyde",
+                2.507,
+                2.866
+              ],
+              [
+                "came",
+                2.866,
+                3.225
+              ],
+              [
+                "up",
+                3.225,
+                3.465
+              ],
+              [
+                "with",
+                3.465,
+                3.824
+              ],
+              [
+                "an",
+                3.824,
+                4.064
+              ],
+              [
+                "idea:",
+                4.064,
+                4.483
+              ],
+              [
+                "a",
+                4.483,
+                4.663
+              ],
+              [
+                "giant",
+                4.663,
+                5.083
+              ],
+              [
+                "mirror",
+                5.083,
+                5.562
+              ],
+              [
+                "on",
+                5.562,
+                5.801
+              ],
+              [
+                "the",
+                5.801,
+                6.101
+              ],
+              [
+                "mountain.",
+                6.101,
+                6.76
+              ]
+            ]
+          }
+        ],
+        "dur": 7.26
+      },
+      {
+        "type": "fact",
+        "emoji": "🚡",
+        "say": [
+          [
+            [
+              "It",
+              "It"
+            ],
+            [
+              "was",
+              "was"
+            ],
+            [
+              "never",
+              "never"
+            ],
+            [
+              "built.",
+              "built."
+            ],
+            [
+              "Instead,",
+              "Instead,"
+            ],
+            [
+              "a",
+              "a"
+            ],
+            [
+              "cable",
+              "cable"
+            ],
+            [
+              "car",
+              "car"
+            ],
+            [
+              "opened",
+              "opened"
+            ],
+            [
+              "in",
+              "in"
+            ],
+            [
+              "1928",
+              "1928"
+            ],
+            [
+              "to",
+              "to"
+            ],
+            [
+              "take",
+              "take"
+            ],
+            [
+              "people",
+              "people"
+            ],
+            [
+              "up",
+              "up"
+            ],
+            [
+              "into",
+              "into"
+            ],
+            [
+              "the",
+              "the"
+            ],
+            [
+              "sun.",
+              "sun."
+            ]
+          ]
+        ],
+        "captions": false,
+        "lines": [
+          {
+            "t0": 0.18,
+            "t1": 6.86,
+            "words": [
+              [
+                "It",
+                0.23,
+                0.476
+              ],
+              [
+                "was",
+                0.476,
+                0.784
+              ],
+              [
+                "never",
+                0.784,
+                1.216
+              ],
+              [
+                "built.",
+                1.216,
+                1.708
+              ],
+              [
+                "Instead,",
+                1.708,
+                2.325
+              ],
+              [
+                "a",
+                2.325,
+                2.509
+              ],
+              [
+                "cable",
+                2.509,
+                2.941
+              ],
+              [
+                "car",
+                2.941,
+                3.249
+              ],
+              [
+                "opened",
+                3.249,
+                3.741
+              ],
+              [
+                "in",
+                3.741,
+                3.988
+              ],
+              [
+                "1928",
+                3.988,
+                4.357
+              ],
+              [
+                "to",
+                4.357,
+                4.604
+              ],
+              [
+                "take",
+                4.604,
+                4.973
+              ],
+              [
+                "people",
+                4.973,
+                5.466
+              ],
+              [
+                "up",
+                5.466,
+                5.713
+              ],
+              [
+                "into",
+                5.713,
+                6.082
+              ],
+              [
+                "the",
+                6.082,
+                6.39
+              ],
+              [
+                "sun.",
+                6.39,
+                6.76
+              ]
+            ]
+          }
+        ],
+        "dur": 7.26
+      },
+      {
+        "type": "fact",
+        "emoji": "☀️",
+        "say": [
+          [
+            [
+              "Then",
+              "Then"
+            ],
+            [
+              "in",
+              "in"
+            ],
+            [
+              "2013,",
+              "2013,"
+            ],
+            [
+              "three",
+              "three"
+            ],
+            [
+              "computer-controlled",
+              "computer-controlled"
+            ],
+            [
+              "mirrors",
+              "mirrors"
+            ],
+            [
+              "finally",
+              "finally"
+            ],
+            [
+              "went",
+              "went"
+            ],
+            [
+              "up,",
+              "up,"
+            ],
+            [
+              "450",
+              "450"
+            ],
+            [
+              "metres",
+              "metres"
+            ],
+            [
+              "above",
+              "above"
+            ],
+            [
+              "the",
+              "the"
+            ],
+            [
+              "town",
+              "town"
+            ],
+            [
+              "square.",
+              "square."
+            ]
+          ]
+        ],
+        "captions": false,
+        "lines": [
+          {
+            "t0": 0.18,
+            "t1": 5.78,
+            "words": [
+              [
+                "Then",
+                0.23,
+                0.517
+              ],
+              [
+                "in",
+                0.517,
+                0.708
+              ],
+              [
+                "2013,",
+                0.708,
+                1.043
+              ],
+              [
+                "three",
+                1.043,
+                1.377
+              ],
+              [
+                "computer-controlled",
+                1.377,
+                2.381
+              ],
+              [
+                "mirrors",
+                2.381,
+                2.812
+              ],
+              [
+                "finally",
+                2.812,
+                3.242
+              ],
+              [
+                "went",
+                3.242,
+                3.529
+              ],
+              [
+                "up,",
+                3.529,
+                3.768
+              ],
+              [
+                "450",
+                3.768,
+                4.007
+              ],
+              [
+                "metres",
+                4.007,
+                4.389
+              ],
+              [
+                "above",
+                4.389,
+                4.724
+              ],
+              [
+                "the",
+                4.724,
+                4.963
+              ],
+              [
+                "town",
+                4.963,
+                5.25
+              ],
+              [
+                "square.",
+                5.25,
+                5.68
+              ]
+            ]
+          }
+        ],
+        "dur": 6.18
+      },
+      {
+        "type": "fact",
+        "emoji": "🔆",
+        "say": [
+          [
+            [
+              "They",
+              "They"
+            ],
+            [
+              "follow",
+              "follow"
+            ],
+            [
+              "the",
+              "the"
+            ],
+            [
+              "sun",
+              "sun"
+            ],
+            [
+              "all",
+              "all"
+            ],
+            [
+              "day",
+              "day"
+            ],
+            [
+              "and",
+              "and"
+            ],
+            [
+              "light",
+              "light"
+            ],
+            [
+              "up",
+              "up"
+            ],
+            [
+              "about",
+              "about"
+            ],
+            [
+              "600",
+              "600"
+            ],
+            [
+              "square",
+              "square"
+            ],
+            [
+              "metres",
+              "metres"
+            ],
+            [
+              "of",
+              "of"
+            ],
+            [
+              "the",
+              "the"
+            ],
+            [
+              "square.",
+              "square."
+            ]
+          ]
+        ],
+        "captions": false,
+        "lines": [
+          {
+            "t0": 0.18,
+            "t1": 6.14,
+            "words": [
+              [
+                "They",
+                0.23,
+                0.593
+              ],
+              [
+                "follow",
+                0.593,
+                1.077
+              ],
+              [
+                "the",
+                1.077,
+                1.38
+              ],
+              [
+                "sun",
+                1.38,
+                1.683
+              ],
+              [
+                "all",
+                1.683,
+                1.985
+              ],
+              [
+                "day",
+                1.985,
+                2.288
+              ],
+              [
+                "and",
+                2.288,
+                2.59
+              ],
+              [
+                "light",
+                2.59,
+                3.014
+              ],
+              [
+                "up",
+                3.014,
+                3.256
+              ],
+              [
+                "about",
+                3.256,
+                3.68
+              ],
+              [
+                "600",
+                3.68,
+                3.982
+              ],
+              [
+                "square",
+                3.982,
+                4.466
+              ],
+              [
+                "metres",
+                4.466,
+                4.951
+              ],
+              [
+                "of",
+                4.951,
+                5.193
+              ],
+              [
+                "the",
+                5.193,
+                5.495
+              ],
+              [
+                "square.",
+                5.495,
+                6.04
+              ]
+            ]
+          }
+        ],
+        "dur": 6.54
+      },
+      {
+        "type": "cta",
+        "say": [
+          [
+            [
+              "Would",
+              "Would"
+            ],
+            [
+              "you",
+              "you"
+            ],
+            [
+              "live",
+              "live"
+            ],
+            [
+              "here?",
+              "here?"
+            ]
+          ]
+        ],
+        "follow": "Follow for daily facts",
+        "chip1": "COMMENT BELOW",
+        "captions": false,
+        "lines": [
+          {
+            "t0": 0.18,
+            "t1": 1.82,
+            "words": [
+              [
+                "Would",
+                0.23,
+                0.647
+              ],
+              [
+                "you",
+                0.647,
+                0.945
+              ],
+              [
+                "live",
+                0.945,
+                1.303
+              ],
+              [
+                "here?",
+                1.303,
+                1.72
+              ]
+            ]
+          }
+        ],
+        "dur": 2.8
+      }
+    ],
+    "captions": []
+  },
+  "meta": {
+    "title": "This town built giant mirrors to get sunlight ☀️",
+    "description": "Rjukan in Norway sits so deep in a valley that the sun can't reach it for half the year. A century-old idea finally fixed it in 2013: giant mirrors on the mountain. Subscribe for more strange places!\n\n#shorts #inthistown #norway #rjukan #travel #funfacts #geography",
+    "tags": [
+      "inthistown",
+      "norway",
+      "rjukan",
+      "travel",
+      "funfacts",
+      "geography",
+      "Rjukan",
+      "Norway",
+      "shorts"
+    ],
+    "kind": "town",
+    "theme": "town",
+    "angle": "rjukan",
+    "fact": "rjukan",
+    "continent": "Europe",
+    "topic": null,
+    "teams": [],
+    "match": null,
+    "tpl": "town-rjukan",
+    "tpl2": null,
+    "sources": [
+      "https://www.visitnorway.com/listings/the-giant-sun-mirrors-in-rjukan/3632/",
+      "https://www.optica-opn.org/home/newsroom/2013/november/mirrors_convey_sunshine_to_dark_valley_town",
+      "https://phys.org/news/2013-10-norwegian-village-giant-mirrors-capture.pdf",
+      "https://atlasobscura.com/places/giant-sun-mirrors-of-rjukan"
+    ],
+    "look": 1
+  },
+  "theme": {
+    "fprim": [
+      0,
+      87,
+      184
+    ],
+    "fsec": null,
+    "oprim": null,
+    "bg": [
+      8,
+      24,
+      46
+    ],
+    "glow": [
+      4,
+      53,
+      110
+    ],
+    "acc": [
+      77,
+      137,
+      205
+    ],
+    "foc": [
+      77,
+      137,
+      205
+    ],
+    "opp": [
+      112,
+      122,
+      142
+    ],
+    "on_acc": [
+      250,
+      250,
+      250
+    ],
+    "stripe_a": [
+      0,
+      87,
+      184
+    ],
+    "stripe_b": [
+      128,
+      171,
+      220
+    ],
+    "opp_tint": [
+      14,
+      18,
+      27
+    ],
+    "style": "diag",
+    "hook_layout": "team_top",
+    "look": 1
+  }
+}
