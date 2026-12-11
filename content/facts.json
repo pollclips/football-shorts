@@ -1,0 +1,349 @@
+{
+  "_info": "Feitenbank voor de thema's 'In this town' (town) en 'Did you know' (dyk). Elk item is nagekeken met de bronnen onderaan. Alleen ware feiten; twijfel = item weglaten. Een item wordt maar 1 keer gebruikt (history.json, veld 'fact'). Nieuwe items: zelfde vorm, 4-5 scènes, elke scène max ±20 woorden, hook max 10 woorden, titel max 60 tekens met 1 emoji.",
+  "town": [
+    {
+      "id": "rjukan",
+      "place": "Rjukan", "country": "Norway", "continent": "Europe",
+      "lat": 59.879, "lon": 8.594,
+      "hook": "This town gets no direct sun for months",
+      "scenes": [
+        {"emoji": "⛰️", "text": "In this town, Rjukan in Norway, steep mountains block the sun for about six months every year."},
+        {"emoji": "🪞", "text": "In 1913, the town's founder Sam Eyde came up with an idea: a giant mirror on the mountain."},
+        {"emoji": "🚡", "text": "It was never built. Instead, a cable car opened in 1928 to take people up into the sun."},
+        {"emoji": "☀️", "text": "Then in 2013, three computer-controlled mirrors finally went up, 450 metres above the town square."},
+        {"emoji": "🔆", "text": "They follow the sun all day and light up about 600 square metres of the square."}
+      ],
+      "cta": "Would you live here?",
+      "title": "This town built giant mirrors to get sunlight ☀️",
+      "description": "Rjukan in Norway sits so deep in a valley that the sun can't reach it for half the year. A century-old idea finally fixed it in 2013: giant mirrors on the mountain. Subscribe for more strange places!",
+      "hashtags": ["#shorts", "#inthistown", "#norway", "#rjukan", "#travel", "#funfacts", "#geography"],
+      "sources": ["https://www.visitnorway.com/listings/the-giant-sun-mirrors-in-rjukan/3632/",
+                  "https://www.optica-opn.org/home/newsroom/2013/november/mirrors_convey_sunshine_to_dark_valley_town",
+                  "https://phys.org/news/2013-10-norwegian-village-giant-mirrors-capture.pdf",
+                  "https://atlasobscura.com/places/giant-sun-mirrors-of-rjukan"]
+    },
+    {
+      "id": "whittier",
+      "place": "Whittier", "country": "Alaska, USA", "continent": "North America",
+      "lat": 60.773, "lon": -148.684,
+      "hook": "Almost the whole town lives in one building",
+      "scenes": [
+        {"emoji": "🏢", "text": "In this town, Whittier in Alaska, most of the roughly 300 residents live in one 14-storey tower."},
+        {"emoji": "📦", "text": "Begich Towers is a former army building with the post office, a small store and a laundry inside."},
+        {"emoji": "🏫", "text": "Kids don't even have to go outside to get to school. A tunnel connects the school to the building."},
+        {"emoji": "🚇", "text": "And the only road into town is a 2.5-mile, single-lane tunnel that cars share with trains."}
+      ],
+      "cta": "Could you live like this?",
+      "title": "The town where everyone lives in one building 🏢",
+      "description": "In Whittier, Alaska, most residents live in a single 14-storey building with its own post office and store. Even the school is connected by a tunnel. Subscribe for more strange places!",
+      "hashtags": ["#shorts", "#inthistown", "#alaska", "#whittier", "#travel", "#funfacts", "#weirdplaces"],
+      "sources": ["https://www.snopes.com/fact-check/whittier-alaska-residents-building/",
+                  "https://www.npr.org/transcripts/378162264",
+                  "https://www.cbsnews.com/news/whittier-alaska-begich-towers",
+                  "https://alaskapublic.org/news/economy/2025-07-24/quirky-once-isolated-whittier-is-eyeing-a-transportation-system-upgrade"]
+    },
+    {
+      "id": "coober-pedy",
+      "place": "Coober Pedy", "country": "Australia", "continent": "Oceania",
+      "lat": -29.013, "lon": 134.755,
+      "hook": "People in this town live underground",
+      "scenes": [
+        {"emoji": "🌡️", "text": "In this town, Coober Pedy in the Australian outback, summer temperatures can top 50 degrees Celsius."},
+        {"emoji": "🕳️", "text": "So around half of the people live in 'dugouts': homes dug straight into the rock."},
+        {"emoji": "❄️", "text": "Underground, the temperature stays steady and cool all year round."},
+        {"emoji": "⛪", "text": "There are even underground churches, shops and hotels."},
+        {"emoji": "💎", "text": "It started with opal miners turning old mines into homes. Today it's called the opal capital of the world."}
+      ],
+      "cta": "Would you live underground?",
+      "title": "The town where people live underground 🕳️",
+      "description": "Coober Pedy in Australia gets so hot that many residents live in homes carved into the rock. Even churches and hotels are underground. Subscribe for more strange places!",
+      "hashtags": ["#shorts", "#inthistown", "#australia", "#cooberpedy", "#travel", "#funfacts", "#underground"],
+      "sources": ["https://www.smithsonianmag.com/travel/unearthing-coober-pedy-australias-hidden-city-180958162/",
+                  "https://www.outlooktraveller.com/destinations/international/coober-pedy-australias-underground-town-of-opals-dugouts-and-life-in-the-extreme-outback",
+                  "https://www.aol.com/news/look-inside-coober-pedy-australian-141300664.html"]
+    },
+    {
+      "id": "baarle",
+      "place": "Baarle", "country": "Belgium / Netherlands", "continent": "Europe",
+      "lat": 51.442, "lon": 4.929,
+      "hook": "In this town, your front door picks your country",
+      "scenes": [
+        {"emoji": "🗺️", "text": "In this town, Baarle, the border between Belgium and the Netherlands zigzags through streets, shops and even houses."},
+        {"emoji": "🧩", "text": "There are 22 little pieces of Belgium inside the Netherlands, and some Dutch pieces inside those."},
+        {"emoji": "🚪", "text": "The rule: a house belongs to the country where its front door is."},
+        {"emoji": "🏠", "text": "One house has the border right through its front door, so it has two addresses: one Belgian, one Dutch."},
+        {"emoji": "🔁", "text": "Some families have even moved their front door to switch countries."}
+      ],
+      "cta": "Which country would you pick?",
+      "title": "Your front door decides your country here 🚪",
+      "description": "In Baarle, the Belgian-Dutch border runs through streets and even houses, and your front door decides which country you live in. Subscribe for more strange places!",
+      "hashtags": ["#shorts", "#inthistown", "#belgium", "#netherlands", "#baarle", "#borders", "#funfacts"],
+      "sources": ["https://en.wikipedia.org/wiki/Baarle",
+                  "https://en.wikipedia.org/wiki/Baarle-Nassau",
+                  "https://atlasobscura.com/places/house-with-two-numbers",
+                  "https://www.expatica.com/be/out-and-about/excursions/a-belgian-village-cut-in-half-443078"]
+    },
+    {
+      "id": "supai",
+      "place": "Supai", "country": "Arizona, USA", "continent": "North America",
+      "lat": 36.236, "lon": -112.689,
+      "hook": "In this town, the mail arrives by mule",
+      "scenes": [
+        {"emoji": "🏜️", "text": "In this town, Supai, deep in the Grand Canyon, there are no cars. The nearest road is 8 miles away."},
+        {"emoji": "🚁", "text": "You can only get there on foot, by mule or by helicopter."},
+        {"emoji": "🐴", "text": "So the US Postal Service still brings the mail in by mule train."},
+        {"emoji": "📦", "text": "Even groceries come down the 8-mile trail. The trip takes about three hours."},
+        {"emoji": "✉️", "text": "Letters sent from Supai get a special postmark for the mule train."}
+      ],
+      "cta": "Would you wait for mule mail?",
+      "title": "The town where mules deliver the mail 🐴",
+      "description": "Supai sits at the bottom of the Grand Canyon, 8 miles from the nearest road, so the mail still arrives by mule. Subscribe for more strange places!",
+      "hashtags": ["#shorts", "#inthistown", "#grandcanyon", "#arizona", "#supai", "#funfacts", "#travel"],
+      "sources": ["https://en.wikipedia.org/wiki/Supai,_Arizona",
+                  "https://uspsblog.com/mule-mail/",
+                  "https://www.worldatlas.com/places/how-long-it-takes-mail-to-reach-supai-at-the-bottom-of-the-grand-canyon.html",
+                  "https://www.smithsonianmag.com/travel/visit-only-village-inside-grand-canyonso-remote-its-mail-delivered-mule-180955582/"]
+    },
+    {
+      "id": "oymyakon",
+      "place": "Oymyakon", "country": "Russia", "continent": "Asia",
+      "lat": 63.464, "lon": 142.786,
+      "hook": "The coldest place on Earth where people live",
+      "scenes": [
+        {"emoji": "🥶", "text": "In this town, Oymyakon in Siberia, the average winter temperature is around minus 50 degrees Celsius."},
+        {"emoji": "🌡️", "text": "In 1933, its weather station measured minus 67.7 degrees."},
+        {"emoji": "🌍", "text": "That's the coldest temperature ever recorded in the Northern Hemisphere, a record it shares with one other town."},
+        {"emoji": "🧊", "text": "The ground here stays frozen all year round."},
+        {"emoji": "☀️", "text": "Yet in July 2010 it hit plus 34.6 degrees. A swing of more than 100 degrees."}
+      ],
+      "cta": "Could you survive a winter here?",
+      "title": "The coldest town on Earth: -67.7°C 🥶",
+      "description": "Oymyakon in Siberia is the coldest permanently inhabited place on Earth, with winters around minus 50. In summer it can still pass plus 30. Subscribe for more strange places!",
+      "hashtags": ["#shorts", "#inthistown", "#siberia", "#oymyakon", "#coldest", "#funfacts", "#geography"],
+      "sources": ["https://guinnessworldrecords.com/world-records/lowest-temperature-inhabited",
+                  "https://en.wikipedia.org/wiki/Oymyakon",
+                  "https://wmo.int/asu-map?map=Temp_014"]
+    },
+    {
+      "id": "la-rinconada",
+      "place": "La Rinconada", "country": "Peru", "continent": "South America",
+      "lat": -14.633, "lon": -69.446,
+      "hook": "This is the highest town in the world",
+      "scenes": [
+        {"emoji": "🏔️", "text": "In this town, La Rinconada in the Peruvian Andes, people live about 5,000 metres above sea level."},
+        {"emoji": "📏", "text": "No permanent settlement on Earth is higher."},
+        {"emoji": "❄️", "text": "It sits below a glacier called the Sleeping Beauty."},
+        {"emoji": "⛏️", "text": "Tens of thousands of people came here for one reason: gold."},
+        {"emoji": "🫁", "text": "Up here, the air has only about half the oxygen pressure of sea level."}
+      ],
+      "cta": "Would you live this high?",
+      "title": "The highest town in the world 🏔️",
+      "description": "La Rinconada in Peru sits about 5,000 metres up, higher than any other permanent settlement. People came for the gold. Subscribe for more strange places!",
+      "hashtags": ["#shorts", "#inthistown", "#peru", "#andes", "#larinconada", "#funfacts", "#geography"],
+      "sources": ["https://www.guinnessworldrecords.com/world-records/546893-highest-altitude-permanent-human-settlement",
+                  "https://earthobservatory.nasa.gov/images/145864/the-highest-settlement-in-the-world",
+                  "https://atlasobscura.com/places/la-rinconada-gold-mine-peru",
+                  "https://www.livescience.com/health/whats-the-highest-place-on-earth-that-humans-live"]
+    },
+    {
+      "id": "mawsynram",
+      "place": "Mawsynram", "country": "India", "continent": "Asia",
+      "lat": 25.300, "lon": 91.583,
+      "hook": "This village holds the world record for rain",
+      "scenes": [
+        {"emoji": "🌧️", "text": "In this town, Mawsynram in northeast India, an average year brings 11,872 millimetres of rain."},
+        {"emoji": "📏", "text": "That's almost 12 metres of rain, about ten times more than Cardiff in rainy Wales."},
+        {"emoji": "🌿", "text": "Villagers have used grass to soundproof their huts against the deafening rain."},
+        {"emoji": "⛰️", "text": "The reason: monsoon winds from the Bay of Bengal crash into the Khasi Hills."}
+      ],
+      "cta": "Could you handle this much rain?",
+      "title": "The wettest place on Earth 🌧️",
+      "description": "Mawsynram in India holds the record for the highest average yearly rainfall: almost 12 metres. Villagers even soundproof their huts against the rain. Subscribe for more strange places!",
+      "hashtags": ["#shorts", "#inthistown", "#india", "#mawsynram", "#rain", "#funfacts", "#geography"],
+      "sources": ["https://wmo.int/asu-map?map=Rain_041",
+                  "https://en.wikipedia.org/wiki/Mawsynram",
+                  "https://www.sciencefocus.com/planet-earth/where-is-the-rainiest-place-on-earth",
+                  "https://www.taipeitimes.com/News/world/archives/2013/08/04/2003568912"]
+    },
+    {
+      "id": "nagoro",
+      "place": "Nagoro", "country": "Japan", "continent": "Asia",
+      "lat": 33.859, "lon": 133.933,
+      "hook": "In this village, dolls outnumber people",
+      "scenes": [
+        {"emoji": "🏘️", "text": "In this town, Nagoro in the mountains of Japan, once had over 300 people. Now only a few are left."},
+        {"emoji": "🎎", "text": "So Tsukimi Ayano started making life-size dolls to bring the village back to life."},
+        {"emoji": "👀", "text": "Many of them look like neighbours who died or moved away."},
+        {"emoji": "🚏", "text": "You'll find them at the bus stop, in the fields and even in the old school."},
+        {"emoji": "🔟", "text": "There are around ten times more dolls than people."}
+      ],
+      "cta": "Creepy or beautiful?",
+      "title": "The village where dolls outnumber people 🎎",
+      "description": "Nagoro in Japan lost almost all its residents, so one woman made life-size dolls to fill the empty streets. Now dolls outnumber people. Subscribe for more strange places!",
+      "hashtags": ["#shorts", "#inthistown", "#japan", "#nagoro", "#weirdplaces", "#funfacts", "#travel"],
+      "sources": ["https://www.nationalgeographic.com/culture/article/japan-dolls-population-artist-nagoro-spd",
+                  "https://amp.cnn.com/cnn/travel/article/nagoro-japan-scarecrow-village",
+                  "https://www.scmp.com/lifestyle/travel-leisure/article/3006578/welcome-japans-valley-dolls-where-scarecrows-outnumber",
+                  "https://en.wikipedia.org/wiki/Nagoro"]
+    },
+    {
+      "id": "matmata",
+      "place": "Matmata", "country": "Tunisia", "continent": "Africa",
+      "lat": 33.543, "lon": 9.967,
+      "hook": "People here live in giant holes in the ground",
+      "scenes": [
+        {"emoji": "🏜️", "text": "In this town, Matmata in southern Tunisia, Berber families built their homes underground."},
+        {"emoji": "🕳️", "text": "First they dig a deep, round pit into the soft rock. That becomes the courtyard."},
+        {"emoji": "🏠", "text": "Then the rooms are carved into the walls all around it."},
+        {"emoji": "🎬", "text": "One of these homes became Luke Skywalker's home in the very first Star Wars movie."},
+        {"emoji": "🛏️", "text": "Today it's the Hotel Sidi Driss, and you can actually sleep there."}
+      ],
+      "cta": "Would you stay here?",
+      "title": "People really live in these giant holes 🕳️",
+      "description": "In Matmata, Tunisia, homes are dug around deep pits in the ground. One of them was a filming location for the first Star Wars movie. Subscribe for more strange places!",
+      "hashtags": ["#shorts", "#inthistown", "#tunisia", "#matmata", "#starwars", "#funfacts", "#travel"],
+      "sources": ["https://en.wikipedia.org/wiki/Matmata,_Tunisia",
+                  "https://www.atlasobscura.com/places/matmata-underground-houses",
+                  "https://www.lonelyplanet.com/articles/find-star-wars-film-sets-tunisia"]
+    }
+  ],
+  "dyk": [
+    {
+      "id": "octopus-hearts", "topic": "animals",
+      "hook": "This animal has three hearts and blue blood",
+      "scenes": [
+        {"emoji": "🐙", "text": "Did you know an octopus has three hearts?"},
+        {"emoji": "💙", "text": "Two pump blood through the gills. The third sends it around the rest of the body."},
+        {"emoji": "🧪", "text": "And its blood is blue, because it carries oxygen with a copper-based protein called hemocyanin."},
+        {"emoji": "🩸", "text": "Our blood is red because we use iron-based hemoglobin instead."},
+        {"emoji": "🧠", "text": "Bonus: two-thirds of an octopus's neurons are in its arms, not its head."}
+      ],
+      "cta": "Which fact surprised you most?",
+      "title": "Octopuses have 3 hearts and blue blood 🐙",
+      "description": "An octopus has three hearts and blue, copper-based blood. Most of its neurons are in its arms. Subscribe for a new fact every day!",
+      "hashtags": ["#shorts", "#didyouknow", "#octopus", "#animals", "#science", "#funfacts"],
+      "sources": ["https://www.pbs.org/wnet/nature/group/other-species/octopus/",
+                  "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/",
+                  "https://www.livescience.com/how-many-hearts-does-an-octopus-have"]
+    },
+    {
+      "id": "venus-day", "topic": "space",
+      "hook": "A day on Venus is longer than its year",
+      "scenes": [
+        {"emoji": "✨", "text": "Did you know Venus spins so slowly that one full turn takes about 243 Earth days?"},
+        {"emoji": "☀️", "text": "But it goes around the Sun in only about 225 Earth days."},
+        {"emoji": "🔄", "text": "So one day on Venus lasts longer than one year on Venus."},
+        {"emoji": "🌅", "text": "And because Venus spins backwards, the Sun rises in the west and sets in the east."}
+      ],
+      "cta": "Would you want a day this long?",
+      "title": "A day on Venus is longer than its year 🤯",
+      "description": "Venus takes about 243 Earth days to spin once but only about 225 to orbit the Sun. And the Sun rises in the west there. Subscribe for a new fact every day!",
+      "hashtags": ["#shorts", "#didyouknow", "#venus", "#space", "#nasa", "#funfacts"],
+      "sources": ["https://science.nasa.gov/venus/facts",
+                  "https://spaceplace.nasa.gov/all-about-venus/",
+                  "https://www.rmg.co.uk/explore/interesting-facts-about-venus"]
+    },
+    {
+      "id": "honey-forever", "topic": "food",
+      "hook": "Honey can stay edible for thousands of years",
+      "scenes": [
+        {"emoji": "🍯", "text": "Did you know archaeologists have found pots of honey in ancient Egyptian tombs, thousands of years old and still preserved?"},
+        {"emoji": "💧", "text": "Honey has very little water, so bacteria can't survive in it."},
+        {"emoji": "🍋", "text": "It's also acidic, with a pH between about 3 and 4.5."},
+        {"emoji": "🐝", "text": "And bees add an enzyme that creates a little hydrogen peroxide."},
+        {"emoji": "🔒", "text": "Keep the jar sealed and it basically never spoils."}
+      ],
+      "cta": "How old is the honey in your kitchen?",
+      "title": "Why honey basically never spoils 🍯",
+      "description": "Honey thousands of years old has been found in Egyptian tombs, still preserved. Low water, acid and a little hydrogen peroxide keep it safe. Subscribe for a new fact every day!",
+      "hashtags": ["#shorts", "#didyouknow", "#honey", "#science", "#history", "#funfacts"],
+      "sources": ["https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/"]
+    },
+    {
+      "id": "first-computer-bug", "topic": "tech",
+      "hook": "The first computer bug was a real bug",
+      "scenes": [
+        {"emoji": "💻", "text": "Did you know that in 1947, engineers found a problem in the Harvard Mark II computer?"},
+        {"emoji": "🦋", "text": "A moth was stuck in one of the machine's relays."},
+        {"emoji": "📒", "text": "They taped it into their logbook and wrote: first actual case of bug being found."},
+        {"emoji": "🏛️", "text": "That page, with the moth still on it, is now in the Smithsonian's collection."},
+        {"emoji": "⚙️", "text": "Computer pioneer Grace Hopper was on the team and helped make the story famous."}
+      ],
+      "cta": "Did you know where 'bug' came from?",
+      "title": "The first computer bug was a real moth 🦋",
+      "description": "In 1947 a moth got stuck in the Harvard Mark II computer, and the team taped it into their logbook. The page is now in the Smithsonian. Subscribe for a new fact every day!",
+      "hashtags": ["#shorts", "#didyouknow", "#computer", "#tech", "#history", "#funfacts"],
+      "sources": ["https://www.si.edu/object/log-book-computer-bug:nmah_334663",
+                  "https://www.computerhistory.org/tdih/september/9/",
+                  "https://www.computinghistory.org.uk/det/5927/First-computer-bug-is-found/"]
+    },
+    {
+      "id": "wombat-cubes", "topic": "animals",
+      "hook": "This animal poops cubes",
+      "scenes": [
+        {"emoji": "🟫", "text": "Did you know wombats are the only animals known to make cube-shaped poop?"},
+        {"emoji": "🔬", "text": "Scientists at Georgia Tech studied wombat intestines to find out how."},
+        {"emoji": "🧱", "text": "The cubes form inside the intestine, where some parts of the wall are stiffer than others."},
+        {"emoji": "💯", "text": "A wombat can make up to 100 cubes a day."},
+        {"emoji": "🪨", "text": "They leave them on rocks and logs, and scientists think the flat sides stop them rolling away."}
+      ],
+      "cta": "What's the weirdest animal fact you know?",
+      "title": "This animal poops perfect cubes 🟫",
+      "description": "Wombats are the only animals known to make cube-shaped poop, and scientists figured out how. Subscribe for a new fact every day!",
+      "hashtags": ["#shorts", "#didyouknow", "#wombat", "#animals", "#australia", "#funfacts"],
+      "sources": ["https://www.pbs.org/wgbh/nova/article/wombats-poop-cubes",
+                  "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+                  "https://www.rsc.org/news-events/articles/2021/jan/wombat-poo/"]
+    },
+    {
+      "id": "sharks-trees", "topic": "nature",
+      "hook": "Sharks are older than trees",
+      "scenes": [
+        {"emoji": "🦈", "text": "Did you know the oldest shark scales found are about 450 million years old?"},
+        {"emoji": "🌳", "text": "The first trees only appeared around 385 million years ago."},
+        {"emoji": "🌱", "text": "So sharks swam the oceans for tens of millions of years before there was a single tree."},
+        {"emoji": "🦖", "text": "Sharks were around before the dinosaurs, and they survived the asteroid that wiped them out."}
+      ],
+      "cta": "What else is older than you think?",
+      "title": "Sharks are older than trees 🦈",
+      "description": "Shark scales go back about 450 million years, while the first trees appeared around 385 million years ago. Subscribe for a new fact every day!",
+      "hashtags": ["#shorts", "#didyouknow", "#sharks", "#nature", "#science", "#funfacts"],
+      "sources": ["https://spacedaily.com/d-sharks-have-been-swimming-in-earths-oceans-for-roughly-450-million-years-which-means-they-predate-the-first-tree-by-about-65-million-years-and-when-sharks-first-appeared-the-only-plants-o/",
+                  "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees",
+                  "https://www.discoverwildlife.com/prehistoric-life/what-was-the-first-ever-shark"]
+    },
+    {
+      "id": "cleopatra-moon", "topic": "history",
+      "hook": "Cleopatra lived closer to the Moon landing than the pyramids",
+      "scenes": [
+        {"emoji": "🔺", "text": "Did you know the Great Pyramid of Giza was finished around 2560 BC?"},
+        {"emoji": "👑", "text": "Cleopatra was born around 69 BC, about 2,500 years later."},
+        {"emoji": "🚀", "text": "The first Moon landing was in 1969, only about 2,000 years after her."},
+        {"emoji": "🤯", "text": "So for Cleopatra, the pyramids were already ancient history."}
+      ],
+      "cta": "Did this blow your mind?",
+      "title": "Cleopatra lived closer to us than the pyramids 👑",
+      "description": "The Great Pyramid was about 2,500 years old when Cleopatra was born, and the Moon landing came about 2,000 years after her. Subscribe for a new fact every day!",
+      "hashtags": ["#shorts", "#didyouknow", "#cleopatra", "#history", "#egypt", "#funfacts"],
+      "sources": ["https://britannica.com/one-good-fact/how-was-ancient-egypt-ancient-even-to-cleopatra",
+                  "https://mymodernmet.com/cleopatra-facts/"]
+    },
+    {
+      "id": "oxford-aztec", "topic": "history",
+      "hook": "Oxford University is older than the Aztec Empire",
+      "scenes": [
+        {"emoji": "🎓", "text": "Did you know teaching in Oxford, England, began no later than 1096?"},
+        {"emoji": "🏛️", "text": "The Aztec capital Tenochtitlán was founded in 1325."},
+        {"emoji": "⏳", "text": "That's more than 200 years later."},
+        {"emoji": "🌋", "text": "Tenochtitlán was built on a lake, right where Mexico City stands today."},
+        {"emoji": "📚", "text": "And Oxford isn't even the oldest university in the world."}
+      ],
+      "cta": "What would you add to this list?",
+      "title": "Oxford is older than the Aztec Empire 🎓",
+      "description": "Teaching in Oxford started by 1096, more than 200 years before the Aztec capital Tenochtitlán was founded in 1325. Subscribe for a new fact every day!",
+      "hashtags": ["#shorts", "#didyouknow", "#history", "#oxford", "#aztec", "#funfacts"],
+      "sources": ["https://www.smithsonianmag.com/smart-news/university-oxford-older-than-aztec-empire-other-facts-will-change-your-perspective-history-1529607/",
+                  "https://WWW.Britannica.Com/one-good-fact/what-university-is-older-than-the-aztec-empire"]
+    }
+  ]
+}

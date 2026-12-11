@@ -1,27 +1,28 @@
-name: Daily football Short
+name: Daily Short
 
 on:
   schedule:
-    # twee video's per dag:
-    #  - 12:20 Brusselse tijd -> online 13:00 (voorbeschouwing + poll, maandag quiz)
-    #  - 23:15 Brusselse tijd -> online meteen (verslag, ook van de avondmatchen / Champions League)
-    # GitHub rekent in UTC; per slot een start voor zomer- en winteruur.
-    - cron: "20 10 * * *"   # 12:20 Brussel zomeruur
-    - cron: "20 11 * * *"   # 12:20 Brussel winteruur
-    - cron: "15 21 * * *"   # 23:15 Brussel zomeruur
+    # ÉÉN video per dag, online om 00:00 Brusselse tijd. Thema per week (ISO-weeknummer):
+    #   rest 1 = voetbal · rest 2 = In this town · rest 0 = Did you know
+    # De video wordt de avond ervoor gemaakt (feiten vanaf 17:00, voetbal vanaf 23:00) en ingepland.
+    # GitHub rekent in UTC; starts voor zomer- en winteruur.
+    - cron: "15 16 * * *"
+    - cron: "15 18 * * *"
+    - cron: "15 20 * * *"
+    - cron: "15 21 * * *"   # 23:15 Brussel zomeruur (voetbal na de avondmatchen)
     - cron: "15 22 * * *"   # 23:15 Brussel winteruur
     # vangnet: GitHub start geplande runs soms uren te laat of slaat ze over. Elke 2 uur een extra start;
     # het script maakt enkel een video die nog openstaat (anders stopt het na ±1 minuut).
     - cron: "45 */2 * * *"
   workflow_dispatch:
     inputs:
-      slot:
-        description: "auto = volgens het uur · 13 = video voor 13:00 · 23 = avondvideo (verslag van vandaag)"
+      theme:
+        description: "auto = thema van de week · football · town (In this town) · dyk (Did you know)"
         type: choice
-        options: [auto, "13", "23"]
+        options: [auto, football, town, dyk]
         default: auto
       format:
-        description: "auto = volgens het slot · recap = verslag · preview = voorbeschouwing + poll · quiz"
+        description: "(voetbal) auto = quiz of verslag volgens de cijfers · recap · preview · quiz"
         type: choice
         options: [auto, recap, preview, quiz]
         default: auto
@@ -31,11 +32,11 @@ on:
         options: [auto, test, dry-run, preview]
         default: auto
       force:
-        description: "Opnieuw maken, ook als er vandaag al een video is"
+        description: "Opnieuw maken, ook als er voor die dag al een video is"
         type: boolean
         default: false
       day:
-        description: "(enkel dry-run/preview) andere dag, bv. 2026-10-23"
+        description: "publicatiedag forceren, bv. 2026-12-14 (bij dry-run/preview, of samen met force)"
         type: string
         default: ""
       voice:
@@ -54,6 +55,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: daily-short-${{ github.ref }}
@@ -67,7 +69,7 @@ jobs:
       MODE: ${{ inputs.mode || 'auto' }}
       FORCE: ${{ inputs.force && '1' || '' }}
       DAY: ${{ inputs.day || '' }}
-      SLOT: ${{ (inputs.slot && inputs.slot != 'auto') && inputs.slot || '' }}
+      THEME: ${{ inputs.theme || 'auto' }}
       MEDIA_BRANCH: media
       VOICE: ${{ inputs.voice || 'none' }}
       FORMAT: ${{ inputs.format || 'auto' }}
@@ -127,6 +129,12 @@ jobs:
           ls -la models
           pip show kokoro-onnx | head -2
 
+      # views van het kanaal (RSS-feed) -> stats.json; mag mislukken
+      - name: Views bijwerken
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python -m shorts.stats
+
       - name: Video maken
         env:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
@@ -148,6 +156,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -u videos
           [ -f history.json ] && git add history.json
+          [ -f stats.json ] && git add stats.json
           if git diff --cached --quiet; then
             echo "Niets nieuws om op te slaan."
           else
@@ -205,6 +214,14 @@ jobs:
         env:
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
         run: python -m shorts.send
+
+      # views te laag: melding als GitHub-issue (max. 1 keer per 3 dagen, zie shorts/stats.py)
+      - name: Melding bij te weinig views
+        if: always() && hashFiles('out/alarm.md') != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat out/alarm_title)" --body-file out/alarm.md
 
       - name: Video als download bewaren (7 dagen)
         if: always()

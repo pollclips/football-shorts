@@ -1,19 +1,22 @@
-"""Run: data ophalen -> formaat kiezen -> video maken -> payload voor Make klaarzetten.
+"""Run: thema van de week kiezen -> video maken -> payload voor Make klaarzetten.
 
-Twee video's per dag ("slots"):
-- slot 13 (online 13:00): VOORBESCHOUWING + POLL van de grootste wedstrijd van vandaag (topclubs, CL voorrang).
-  Op maandag een QUIZ. Geen grote wedstrijd vandaag? Dan het beste nog niet gebruikte verhaal van gisteren.
-- slot 23 (run ±23:15, online meteen): VERSLAG van het beste verhaal van vandaag, ook de avondmatchen
-  (Champions League, 21:00-wedstrijden). Geen topclub gespeeld? Dan een quiz.
-Lukt niets, dan een klassement-verhaal (titelstrijd).
+ÉÉN video per dag, online om 00:00 (Brusselse tijd).
+Thema volgens het ISO-weeknummer van de publicatiedag (rest bij deling door 3):
+  1 = VOETBAL (quiz of verslag van een wereldclub) · 2 = IN THIS TOWN · 0 = DID YOU KNOW
+De video voor dag D wordt de avond ervoor gemaakt (feiten vanaf 17:00, voetbal vanaf 23:00 zodat de
+avondwedstrijden erin zitten) en ingepland voor D 00:00. GitHub start geplande runs soms uren te laat:
+lukt het niet vóór middernacht, dan gaat de video zo snel mogelijk online (tot 17:00 op dag D).
+
+Views: shorts/stats.py volgt de views op (RSS-feed). Mediaan < 200 -> alarm: de volgende video's worden
+automatisch bijgestuurd (vormgeving, formaat, titels) en er komt een melding (GitHub-issue).
 
 MODE=auto     (standaard) nieuwe video, wordt doorgestuurd naar Make
 MODE=test     stuurt de voorbeeldvideo samples/test_short.mp4 (koppeltest met Make)
 MODE=dry-run  maakt de video maar stuurt niets door (download onder de run, 'Artifacts')
 MODE=preview  maakt de video, bewaart hem in previews/ in de repository en stuurt niets door
-SLOT=13|23    (optioneel) slot kiezen; anders volgens het uur
-FORMAT=auto|recap|preview|quiz   (optioneel) formaat forceren
-DAY=JJJJ-MM-DD  (enkel bij dry-run/preview) een andere dag gebruiken
+THEME=auto|football|town|dyk     (optioneel) thema forceren
+FORMAT=auto|recap|preview|quiz   (optioneel, voetbal) formaat forceren
+DAY=JJJJ-MM-DD  publicatiedag forceren (bij dry-run/preview, of samen met FORCE)
 """
 import json
 import os
@@ -23,10 +26,10 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import broadcast, encode, music, render, theme, voice
+from . import broadcast, encode, facts, music, render, stats, theme, voice
 from .data import COMPETITIONS, Api, table_rows, tier
 from .story import (TZ, build_preview_story, build_quiz_story, build_story, build_table_story, candidates,
-                    pick_preview, publish_time)
+                    pick_preview)
 
 ROOT = Path(__file__).resolve().parent.parent
 VIDEOS = ROOT / "videos"
@@ -35,9 +38,10 @@ OUT = ROOT / "out"
 HISTORY = ROOT / "history.json"
 KEEP_DAYS = 14
 KEEP_PREVIEWS = 6
-SLOTS = ("13", "23")
 TOP5 = ("PL", "PD", "BL1", "SA", "FL1")
-NEW_SHOTS = {"preview", "form", "poll", "quiz_q", "quiz_reveal"}
+NEW_SHOTS = {"preview", "form", "poll", "quiz_q", "quiz_reveal", "map", "fact", "dyk_hook"}
+START_HOUR = {"football": 23, "town": 17, "dyk": 17}   # vanaf welk uur (de avond ervoor) de video gemaakt wordt
+LATE_UNTIL = 17                                         # tot welk uur op dag D een gemiste video nog komt
 
 
 def video_url(name):
@@ -46,7 +50,16 @@ def video_url(name):
     return f"https://raw.githubusercontent.com/{repo}/{branch}/videos/{name}"
 
 
-def write_payload(name, meta, now, slot):
+def publish_time(now_utc, pub_day):
+    """Dag D om 00:00 Brusselse tijd; te dichtbij of al voorbij -> binnen 15 minuten."""
+    target = datetime(pub_day.year, pub_day.month, pub_day.day, 0, 0, tzinfo=TZ)
+    local = now_utc.astimezone(TZ)
+    if target - local < timedelta(minutes=15):
+        target = local + timedelta(minutes=15)
+    return target.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def write_payload(name, meta, now, pub_day):
     OUT.mkdir(exist_ok=True)
     payload = {
         "video_url": video_url(name),
@@ -54,8 +67,8 @@ def write_payload(name, meta, now, slot):
         "description": meta["description"],
         "tags": ",".join(meta["tags"]),
         "privacy": "private",                 # verplicht bij ingepland publiceren
-        "publish_at": publish_time(now, slot),
-        "category_id": "17",                   # YouTube-categorie Sports
+        "publish_at": publish_time(now, pub_day),
+        "category_id": "17" if meta.get("theme", "football") == "football" else "27",   # Sports / Education
         "made_for_kids": False,
     }
     (OUT / "payload.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False))
@@ -82,34 +95,21 @@ def skip(msg):
     (OUT / "skip").write_text("1")
 
 
-def is_done(history, d, slot):
-    slots = (slot, "22") if slot == "23" else (slot,)
-    return any(h.get("pub") == d.isoformat() and h.get("slot") in slots for h in history)
+def is_done(history, d):
+    return any(h.get("pub") == d.isoformat() for h in history)
 
 
-def choose_slot(local, scheduled, history):
-    """Welke video is nu aan de beurt? Geeft (slot, dag) of (None, None).
-
-    GitHub start geplande runs soms uren te laat. Daarom kijken we niet naar een smal uurvenster, maar naar
-    wat nog openstaat: de middagvideo van vandaag (vanaf 12:00 tot 23:00) en de avondvideo (vanaf 23:00 tot
-    de volgende ochtend 11:00, daarna is ze te oud en neemt de middagvideo het over).
-    """
-    s = os.environ.get("SLOT", "").strip()
-    if s == "22":
-        s = "23"
-    if s in SLOTS:
-        return s, (local.date() if (s == "13" or local.hour >= 12) else local.date() - timedelta(days=1))
-    h = local.hour
-    if h >= 23 or h < 11:
-        d = local.date() if h >= 23 else local.date() - timedelta(days=1)
-        if not is_done(history, d, "23"):
-            return "23", d
-    elif h >= 12 and not is_done(history, local.date(), "13"):
-        return "13", local.date()
+def choose_day(local, history, scheduled):
+    """Voor welke publicatiedag moet er nu een video komen? Geeft een datum of None."""
+    today, h = local.date(), local.hour
+    if h < LATE_UNTIL and not is_done(history, today):
+        return today                                      # te laat: zo snel mogelijk online
+    tomorrow = today + timedelta(days=1)
+    if h >= START_HOUR[facts.theme_for(tomorrow)] and not is_done(history, tomorrow):
+        return tomorrow
     if scheduled:
-        return None, None
-    # handmatig gestart zonder slot en niets open: volgens het uur (de dubbel-controle volgt nog)
-    return ("13", local.date()) if 5 <= h < 17 else ("23", local.date() if h >= 17 else local.date() - timedelta(days=1))
+        return None
+    return tomorrow                                       # handmatig: de volgende video (dubbel-controle volgt)
 
 
 def local_day(m):
@@ -213,10 +213,38 @@ def make_table(api, day, slot, rng):
     return None, None
 
 
+# ------------------------------------------------------------------ voetbal
+def make_football(api, pub_day, now, history, rng, recent_tpls, trial, fmt):
+    """Quiz of verslag (wereldclub). Geeft (story, meta)."""
+    strict = fmt == "auto"
+    if fmt == "auto":
+        fmt = "quiz"
+    order = {"preview": ["preview", "recap", "quiz", "table"],
+             "recap": ["recap", "quiz", "table"],
+             "quiz": ["quiz", "recap", "table"]}.get(fmt, ["quiz", "recap", "table"])
+    gen_day = pub_day - timedelta(days=1)       # de avond ervoor gemaakt: verslag van die dag (en de dag ervoor)
+    for f in order:
+        story = meta = None
+        if f == "preview":
+            story, meta = make_preview(api, pub_day, now, rng, recent_tpls)
+        elif f == "recap":
+            story, meta, _ = make_recap(api, [gen_day, gen_day - timedelta(days=1)], history, rng, recent_tpls, trial,
+                                        min_tier=1.0 if strict and order[0] == "recap" else 0.0)
+        elif f == "quiz":
+            story, meta = make_quiz(api, pub_day, rng, recent_tpls)
+        else:
+            story, meta = make_table(api, pub_day, "23", rng)
+        if story:
+            meta["theme"] = "football"
+            return story, meta
+    return None, None
+
+
 # ------------------------------------------------------------------ run
 def main():
     mode = os.environ.get("MODE", "auto").strip() or "auto"
     fmt = os.environ.get("FORMAT", "auto").strip() or "auto"
+    force_theme = (os.environ.get("THEME", "auto").strip() or "auto").lower()
     now = datetime.now(timezone.utc)
     if os.environ.get("FAKE_NOW"):
         now = datetime.fromisoformat(os.environ["FAKE_NOW"])
@@ -226,86 +254,87 @@ def main():
     trial = mode in ("dry-run", "preview")
 
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
-    slot, today = choose_slot(local, bool(os.environ.get("SCHEDULED")), history)
-    if slot is None:
+    pub_day = choose_day(local, history, bool(os.environ.get("SCHEDULED")))
+    if pub_day is None:
         return skip(f"Start om {local:%H:%M} Brusselse tijd: geen video open (alles al gemaakt); overslaan.")
-    if trial and os.environ.get("DAY", "").strip():
-        today = date.fromisoformat(os.environ["DAY"].strip())
-    key_day = today
-    print(f"slot {slot}:00 · dag {today} · formaat {fmt}")
+    if os.environ.get("DAY", "").strip() and (trial or os.environ.get("FORCE")):
+        pub_day = date.fromisoformat(os.environ["DAY"].strip())
+    wk = pub_day.isocalendar()[1]
+    th_name = force_theme if force_theme in facts.THEMES.values() else facts.theme_for(pub_day)
+    print(f"Week {wk} – Thema: {facts.LABEL[th_name]} · publicatie {pub_day} 00:00 · formaat {fmt}")
 
     if mode == "test":
-        name = f"{key_day.isoformat()}-{slot}u-test.mp4"
+        name = f"{pub_day.isoformat()}-test.mp4"
         shutil.copy(ROOT / "samples" / "test_short.mp4", VIDEOS / name)
         (OUT / "video_name").write_text(name)
         meta = {"title": "Man City: 7 from 7 🔥 Can anyone stop them? #Shorts",
                 "description": "Manchester City beat Ipswich 3–2 and are 6 points clear of Arsenal. "
                                "Who wins the title?\n\n#Shorts #PremierLeague #football #soccer #ManCity",
                 "tags": ["football", "soccer", "Premier League", "Man City", "Ipswich", "shorts"]}
-        write_payload(name, meta, now, slot)
+        write_payload(name, meta, now, pub_day)
         return
 
-    done = is_done(history, key_day, slot)
-    if not trial and done and not os.environ.get("FORCE"):
-        return skip(f"Voor {key_day} slot {slot} is er al een video; stop (FORCE=1 om toch opnieuw te maken).")
+    if not trial and is_done(history, pub_day) and not os.environ.get("FORCE"):
+        return skip(f"Voor {pub_day} is er al een video; stop (FORCE=1 om toch opnieuw te maken).")
+
+    # --- views opvolgen en bijsturen
+    st = stats.load()
+    adv = stats.advice(history, st)
+    print("bijsturing:", json.dumps({k: v for k, v in adv.items() if k != "reasons"}, ensure_ascii=False),
+          "·", "; ".join(adv["reasons"]) or "geen alarm")
     recent_tpls = set() if trial else ({h.get("tpl") for h in history[-6:] if h.get("tpl")}
                                        | {h.get("tpl2") for h in history[-4:] if h.get("tpl2")})
+    recent_tpls |= set(adv.get("avoid_tpl", []))
 
-    # Cijfers van het kanaal (nov 2026): quizzen ±100-900 views, verslagen ±20-300.
-    # Daarom: 13:00 elke dag een quiz; 's avonds een verslag als er een wereldclub in speelt, anders ook een quiz.
-    strict_recap = fmt == "auto"
-    if fmt == "auto":
-        fmt = "quiz" if slot == "13" else "recap"
-    order = {"preview": ["preview", "recap", "quiz", "table"],
-             "recap": ["recap", "quiz", "table"],
-             "quiz": ["quiz", "recap", "table"]}.get(fmt, ["recap", "quiz", "table"])
-
-    api = Api()
-    rng = random.Random(f"{today.isoformat()}-{slot}")
+    rng = random.Random(f"{pub_day.isoformat()}-{th_name}")
     story = meta = None
-    day = today
-    for f in order:
-        if f == "preview":
-            story, meta = make_preview(api, today, now, rng, recent_tpls)
-        elif f == "recap":
-            days = [today, today - timedelta(days=1)] if slot == "23" else [today - timedelta(days=1),
-                                                                           today - timedelta(days=2)]
-            story, meta, d = make_recap(api, days, history, rng, recent_tpls, trial,
-                                        min_tier=1.0 if strict_recap and order[0] == "recap" else 0.0)
-            day = d or day
-        elif f == "quiz":
-            story, meta = make_quiz(api, today, rng, recent_tpls)
+    fact = None
+    api = None
+    if th_name in ("town", "dyk"):
+        fact = facts.pick(th_name, [] if trial and os.environ.get("REUSE") else history)
+        if fact is None:
+            print(f"Feitenbank '{th_name}' is leeg: reserve = voetbal. (De geplande Claude-taak vult de bank aan.)")
+            th_name = "football"
         else:
-            story, meta = make_table(api, today, slot, rng)
-        if story:
-            break
+            story, meta = facts.build(th_name, fact)
+            print(f"feit: {fact['id']} · {meta['title']}")
+            left = len(facts.remaining(th_name, history)) - 1
+            print(f"nog {left} ongebruikte '{th_name}'-feiten over")
+    if th_name == "football":
+        api = Api()
+        if fmt == "auto" and adv.get("football_format") == "recap":
+            fmt = "recap"
+        story, meta = make_football(api, pub_day, now, history, rng, recent_tpls, trial, fmt)
     if story is None:
-        return skip("Geen wedstrijden, geen quiz en geen klassement beschikbaar; geen video.")
+        return skip("Geen verhaal beschikbaar (geen feiten, geen wedstrijden, geen quiz); geen video.")
 
-    # --- clubkleuren -> thema (wisselt per video)
-    fc_text = api.team_colors(meta["focus_team"])
-    oc_text = api.team_colors(meta["opp_team"])
-    th = theme.build(theme.team_palette(fc_text, meta["focus_name"]),
-                     theme.team_palette(oc_text, meta["opp_name"]), rng)
-    print(f"kleuren: {meta['focus_name']}='{fc_text}' {meta['opp_name']}='{oc_text}' -> stijl {th['style']}")
+    # --- kleuren -> thema; 'look' wisselt de vormgeving (lettertype/achtergrond) volgens de bijsturing
+    if th_name == "football":
+        fc_text = api.team_colors(meta["focus_team"])
+        oc_text = api.team_colors(meta["opp_team"])
+        th = theme.build(theme.team_palette(fc_text, meta["focus_name"]),
+                         theme.team_palette(oc_text, meta["opp_name"]), rng)
+        print(f"kleuren: {meta['focus_name']}='{fc_text}' {meta['opp_name']}='{oc_text}' -> stijl {th['style']}")
+    else:
+        th = theme.build(facts.palette_cols(th_name, fact), [], rng)
+    th["look"] = int(os.environ.get("LOOK", adv.get("look", 0)) or 0)
+    meta["look"] = th["look"]
 
-    # --- vormgeving: 'broadcast' (standaard) of 'classic'; de nieuwe formaten bestaan enkel in broadcast
     style = (os.environ.get("STYLE", "") or "broadcast").strip()
     if any(sc["type"] in NEW_SHOTS for sc in story["scenes"]):
         style = "broadcast"
     R = broadcast if style == "broadcast" else render
 
-    # --- (stille) vertelling: bepaalt de duur van elke scène en de woordtiming van de tekst
     narrator = voice.Narrator()
     voice_wav = OUT / "voice.wav"
     voice.narrate(story, narrator, voice_wav, R.build_timeline)
     print("stem:", narrator.describe())
 
-    name = f"{key_day.isoformat()}-{slot}u.mp4"
+    name = f"{pub_day.isoformat()}-{th_name}.mp4"
     (OUT / "story.json").write_text(json.dumps({"story": story, "meta": meta, "theme": th},
                                                indent=2, ensure_ascii=False))
     music_wav, mix_wav, sfx_wav = OUT / "music.wav", OUT / "mix.wav", None
-    key = f"{day.isoformat()}-{slot}"
+    key = f"{pub_day.isoformat()}-{th_name}"
     if R is broadcast:
         _, shots, dur, cuts, impacts = broadcast.plan(story, th)
         starts = [s.t0 for s in shots]
@@ -315,10 +344,11 @@ def main():
         starts, dur = render.scene_starts(story)
         used = music.make_music(key, dur, starts, music_wav)
     music.mix(music_wav, voice_wav, mix_wav, with_voice=narrator.active, sfx_wav=sfx_wav)
-    print(f"formaat: {meta.get('kind')} · stijl: {style} · muziek: {used} · duur {dur:.1f} s · shots {len(starts)}")
+    print(f"thema: {th_name} · formaat: {meta.get('kind')} · stijl {th['look']} · muziek: {used} · "
+          f"duur {dur:.1f} s · shots {len(starts)}")
 
     if "--frames" in sys.argv:
-        print(R.render(story, str(OUT / "preview"), mix_wav, th, frames_at=[s + 0.6 for s in starts] + [0.0]))
+        print(R.render(story, str(OUT / "preview"), mix_wav, th, frames_at=[s + 0.6 for s in starts] + [0.0, 1.2, 2.6]))
         return
     if mode == "dry-run":
         R.render(story, OUT / "latest.mp4", mix_wav, th)
@@ -327,12 +357,12 @@ def main():
         return
     if mode == "preview":
         PREVIEWS.mkdir(exist_ok=True)
-        target = PREVIEWS / f"{today.isoformat()}-{slot}u-{meta.get('kind')}.mp4"
+        target = PREVIEWS / f"{pub_day.isoformat()}-{th_name}-{meta.get('kind')}.mp4"
         R.render(story, target, mix_wav, th)
         encode.fit(target)
         shutil.copy(target, OUT / "latest.mp4")
-        shutil.copy(OUT / "story.json", PREVIEWS / f"{today.isoformat()}-{slot}u-story.json")
-        cleanup(today)
+        shutil.copy(OUT / "story.json", PREVIEWS / f"{pub_day.isoformat()}-{th_name}-story.json")
+        cleanup(pub_day)
         print("preview:", target, f"{target.stat().st_size / 1e6:.1f} MB")
         return
 
@@ -342,12 +372,16 @@ def main():
     print("video:", VIDEOS / name, f"{(VIDEOS / name).stat().st_size / 1e6:.1f} MB")
     (OUT / "video_name").write_text(name)
 
-    history.append({"date": day.isoformat(), "pub": key_day.isoformat(), "slot": slot, "kind": meta.get("kind"),
-                    "angle": meta["angle"], "tpl": meta.get("tpl"), "tpl2": meta.get("tpl2"), "teams": meta["teams"],
-                    "match": meta.get("match"), "title": meta["title"]})
-    HISTORY.write_text(json.dumps(history[-80:], indent=2, ensure_ascii=False))
-    cleanup(today)
-    write_payload(name, meta, now, slot)
+    history.append({"date": local.date().isoformat(), "pub": pub_day.isoformat(), "slot": "00", "theme": th_name,
+                    "kind": meta.get("kind"), "angle": meta.get("angle"), "tpl": meta.get("tpl"),
+                    "tpl2": meta.get("tpl2"), "teams": meta.get("teams", []), "match": meta.get("match"),
+                    "fact": meta.get("fact"), "continent": meta.get("continent"), "topic": meta.get("topic"),
+                    "look": th["look"], "title": meta["title"]})
+    keep = [h for h in history[:-120] if h.get("fact")] + history[-120:]    # gebruikte feiten nooit vergeten
+    HISTORY.write_text(json.dumps(keep, indent=2, ensure_ascii=False))
+    stats.alarm_note(st, adv, history)
+    cleanup(pub_day)
+    write_payload(name, meta, now, pub_day)
 
 
 if __name__ == "__main__":

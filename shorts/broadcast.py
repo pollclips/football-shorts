@@ -18,6 +18,8 @@ FONTS = ROOT / "fonts"
 W, H, FPS = 1080, 1920, 30
 ANTON = "Anton-Regular.ttf"
 INTER = "InterDisplay-ExtraBold.otf"
+INTER_BLACK = "InterDisplay-Black.otf"
+EMOJI = ROOT / "assets" / "emoji"
 WHITE = (250, 250, 250)
 INK = (10, 12, 16)
 SLANT = 0.21          # helling van de schuine vlakken/labels (~12°)
@@ -99,6 +101,8 @@ class Palette:
         if abs(_hsv(self.opp)[0] - _hsv(self.acc)[0]) < 0.06 and not _neutral(op):
             self.opp, self.opp_deep = (225, 228, 235), (34, 36, 44)
         self.ink = INK if _lum(self.acc) > 0.45 else WHITE
+        self.look = int(th.get("look", 0) or 0)
+        self.font = INTER_BLACK if self.look % 2 == 1 else ANTON
 
 
 # ------------------------------------------------------------------ tekst als beeld
@@ -323,8 +327,12 @@ class KineticShot(Shot):
         hero_i = next((i for i, w in enumerate(words) if is_num(w[0])), None) if d.get("hero", True) else None
         accent_words = set(d.get("accent", []))
         items, lines, cur, curw = [], [], [], 0.0
+        fn = self.fname = d.get("font") or getattr(p, "font", ANTON)
         size = d.get("size", 168)
-        maxw = 960
+        if fn != ANTON:
+            size = int(size * 0.74)
+        maxw = d.get("maxw", 960)
+        hero_max = d.get("hero_size", 520)
         # opmaak: held (getal) op een eigen regel, rest gewoon doorlopend
         for i, (w, s, e) in enumerate(words):
             up = w.upper()
@@ -332,12 +340,12 @@ class KineticShot(Shot):
             if i == hero_i:
                 if cur:
                     lines.append(cur)
-                hs = fit_size(up.rstrip(".,"), 520, maxw)
+                hs = fit_size(up.rstrip(".,"), hero_max, maxw, fn)
                 lines.append([(up.rstrip(".,"), hs, col, s, True)])
                 cur, curw = [], 0.0
                 continue
-            fs = fit_size(up, size, maxw)
-            wl = font(fs).getlength(up + " ")
+            fs = fit_size(up, size, maxw, fn)
+            wl = font(fs, fn).getlength(up + " ")
             if cur and curw + wl > maxw:
                 lines.append(cur)
                 cur, curw = [], 0.0
@@ -346,13 +354,16 @@ class KineticShot(Shot):
         if cur:
             lines.append(cur)
         # verticaal centreren
-        heights = [max(font(it[1]).getbbox("H")[3] - font(it[1]).getbbox("H")[1] for it in ln) * 1.18 for ln in lines]
+        heights = [max(font(it[1], fn).getbbox("H")[3] - font(it[1], fn).getbbox("H")[1] for it in ln) * 1.18
+                   for ln in lines]
         total = sum(heights)
-        top = (740 if not self.cta else 680) - total / 2
+        self.total_h = total
+        top = d.get("cy", 740 if not self.cta else 680) - total / 2
+        self.top = top
         y = top
         for ln, lh in zip(lines, heights):
-            widths = [font(it[1]).getlength(it[0]) for it in ln]
-            gap = font(ln[0][1]).getlength(" ")
+            widths = [font(it[1], fn).getlength(it[0]) for it in ln]
+            gap = font(ln[0][1], fn).getlength(" ")
             x = W / 2 - (sum(widths) + gap * (len(ln) - 1)) / 2
             for it, wdt in zip(ln, widths):
                 appear = max(self.t0, it[3] - 0.05)
@@ -363,10 +374,14 @@ class KineticShot(Shot):
             y += lh
         if items:
             items[0]["at"] = self.t0
+        if d.get("burst"):          # haak: alle woorden binnen ±0,6 s op beeld (de eerste 2 seconden tellen)
+            for i, it in enumerate(items):
+                it["at"] = self.t0 + 0.07 * i
+            self.impacts = [(it["at"], 1.0 if it["hero"] else 0.25) for it in items]
         self.items = items
         self.bottom = y
         if self.cta:
-            self.c1 = chip(d.get("chip1", "COMMENT BELOW"), 64, p.ink, p.acc, padx=34, pady=16)
+            self.c1 = chip(d.get("chip1") or "COMMENT BELOW", 64, p.ink, p.acc, padx=34, pady=16)
             self.c2 = chip(d.get("chip2", "FOLLOW FOR DAILY FOOTBALL"), 50, WHITE, INK, padx=30, pady=14)
             self.c_at = d.get("chip_at", self.t0 + 0.8)
 
@@ -375,7 +390,7 @@ class KineticShot(Shot):
             lt = t - it["at"]
             if lt < 0:
                 continue
-            im = txt(it["t"], it["size"], it["col"])
+            im = txt(it["t"], it["size"], it["col"], self.fname)
             if it["hero"]:
                 ol = outline(it["t"], it["size"], self.p.acc, 4)
                 put(img, ol, it["x"] + 26, it["y"] + 22, 1.0 + 0.04 * math.sin(t * 3), 0, 0.35)
@@ -790,6 +805,139 @@ class RevealShot(_QuizBase):
                 note = txt(f"{val} {self.unit} IN {played} GAMES", 50, WHITE, INTER, False)
                 put(img, note, W / 2, y0 + 4 * 165 + 60, 1, 0, ease_out((lt - 0.85) / 0.2))
 
+# ------------------------------------------------------------------ feiten (In this town / Did you know)
+@lru_cache(maxsize=64)
+def emoji(e, px):
+    """Vooraf getekende emoji (Noto Color Emoji, OFL) uit assets/emoji; None als hij ontbreekt."""
+    e = e.replace("️", "")
+    path = EMOJI / ("-".join(f"{ord(c):x}" for c in e) + ".png")
+    if not path.exists():
+        return None
+    im = Image.open(path).convert("RGBA")
+    sc = px / max(im.width, im.height)
+    return im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.LANCZOS)
+
+
+class FactShot(KineticShot):
+    """Eén feit: grote emoji die binnenvalt, daaronder de zin woord per woord (optioneel een label bovenaan)."""
+    variant = 1
+
+    def setup(self):
+        d = self.d
+        d.setdefault("hero_size", 300)
+        d.setdefault("size", 124)
+        d.setdefault("cy", 1010 if d.get("emoji") else 860)
+        super().setup()
+        self.em = emoji(d["emoji"], d.get("emoji_px", 300)) if d.get("emoji") else None
+        self.badge = chip(d["badge"], 78, self.p.ink, self.p.acc, padx=36, pady=16) if d.get("badge") else None
+        self.em_y = max(330 if self.badge is None else 520, self.top - 200)
+        self.impacts.append((self.t0 + 0.05, 0.5))
+
+    def draw(self, img, t):
+        lt = t - self.t0
+        if self.badge is not None:
+            put(img, self.badge, W / 2 - 260 * (1 - ease_out(lt / 0.22)), 300, 1.0, -3)
+        if self.em is not None:
+            sc = back(lt / 0.32) if lt < 0.32 else 1.0 + 0.03 * math.sin(lt * 3.2)
+            put(img, self.em, W / 2, self.em_y + 8 * math.sin(lt * 2.4), max(0.05, sc), 4 * math.sin(lt * 1.7))
+        super().draw(img, t)
+
+
+def _mixc(a, b, t):
+    return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
+
+
+class MapShot(Shot):
+    """Wereldkaart die inzoomt op de plaats, met speld en naambordje; tekst bovenaan (haak) of onderaan."""
+    variant = 2
+    full = True          # tekent het volledige beeld zelf (geen gewone achtergrond)
+
+    def setup(self):
+        from . import worldmap
+        self.wm = worldmap
+        d, p = self.d, self.p
+        self.lon, self.lat = d["lon"], d["lat"]
+        self.zoom = d.get("zoom", True)
+        self.end_span = d.get("span", 14.0)
+        self.ocean = tuple(int(v * 0.55) for v in p.deep)
+        self.land = tuple(min(255, int(v)) for v in _mixc(p.mid, (170, 182, 200), 0.38))
+        self.mapcy = d.get("map_cy", 1080 if self.zoom else 700)
+        self.cache = {}
+        self.place = chip(d["place"].upper(), 92, p.ink, p.acc, padx=38, pady=18)
+        self.country = chip(d["country"].upper(), 50, WHITE, INK, padx=26, pady=12)
+        self.badge = chip(d.get("badge", "IN THIS TOWN..."), 76, p.ink, p.acc, padx=34, pady=16) if self.zoom else None
+        self.pin_at = self.t0 + (2.3 if self.zoom else 0.15)
+        words = d.get("words") or []
+        self.text = None
+        if words:
+            cy = 500 if self.zoom else 1500
+            self.text = KineticShot(self.t0, self.t1, {"words": words, "hero": False, "size": 132 if self.zoom else 106,
+                                                       "cy": cy, "accent": d.get("accent", []),
+                                                       "burst": self.zoom}, p)
+        self.impacts = [(self.pin_at, 0.8)] + (self.text.impacts if self.text else [])
+        # verloop naar donker waar de tekst staat
+        y = np.linspace(0, 1, H, dtype=np.float32)[:, None]
+        if self.zoom:
+            a = np.clip(1 - y / 0.42, 0, 1) ** 1.3 * 235
+        else:
+            a = np.clip((y - 0.56) / 0.16, 0, 1) ** 1.2 * 238
+        a = np.repeat(a, W, 1).astype(np.uint8)
+        sh = Image.new("RGBA", (W, H), tuple(int(v * 0.4) for v in p.deep) + (0,))
+        sh.putalpha(Image.fromarray(a))
+        self.shade = sh
+
+    def span_at(self, lt):
+        if not self.zoom:
+            return self.end_span * (1 - 0.03 * lt)
+        s0 = 300.0
+        k = ease_io(clamp((lt - 0.25) / 2.1))
+        sp = math.exp(math.log(s0) + (math.log(self.end_span) - math.log(s0)) * k)
+        return sp * (1 - 0.02 * max(0.0, lt - 2.35))
+
+    def center_at(self, lt):
+        if not self.zoom:
+            return self.lon, self.lat
+        k = ease_io(clamp((lt - 0.25) / 2.1))
+        lat0 = clamp(self.lat, -35, 55)
+        return self.lon, lat0 + (self.lat - lat0) * k
+
+    def draw(self, img, t):
+        lt = t - self.t0
+        span = self.span_at(lt)
+        clon, clat = self.center_at(lt)
+        key = (round(span, 3), round(clat, 3))
+        m = self.cache.get(key)
+        if m is None:
+            m = self.wm.render(clon, clat, span, (W, H), self.ocean, self.land, line=(255, 255, 255, 70),
+                               center=(W / 2, self.mapcy))
+            self.cache = {key: m}
+        img.paste(m, (0, 0))
+        px, py = self.wm.to_px(self.lon, self.lat, clon, clat, span, (W, H), center=(W / 2, self.mapcy))
+        d = ImageDraw.Draw(img)
+        p = self.p
+        pt = t - self.pin_at
+        if pt >= 0:
+            for k in range(2):                       # pulserende ringen
+                ph = (pt * 0.9 + k * 0.5) % 1.0
+                r = 20 + 120 * ph
+                d.ellipse([px - r, py - r, px + r, py + r], outline=p.acc + (int(220 * (1 - ph)),), width=6)
+            drop = 1 - ease_out(clamp(pt / 0.3))
+            yy = py - 300 * drop
+            d.ellipse([px - 16, py - 16, px + 16, py + 16], fill=p.acc + (255,))
+            d.polygon([(px, yy), (px - 38, yy - 70), (px + 38, yy - 70)], fill=p.acc + (255,))
+            d.ellipse([px - 46, yy - 128, px + 46, yy - 36], fill=p.acc + (255,))
+            d.ellipse([px - 18, yy - 100, px + 18, yy - 64], fill=WHITE + (255,))
+            la = ease_out(clamp((pt - 0.15) / 0.25))
+            if la > 0:
+                put(img, self.place, px - 160 * (1 - la), yy - 205, 1.0, -3, la)
+                put(img, self.country, px + 160 * (1 - la), py + 95, 1.0, 0, la)
+        img.alpha_composite(self.shade)
+        if self.badge is not None:
+            put(img, self.badge, W / 2 - 300 * (1 - ease_out(lt / 0.25)), 230, 1.0, -3)
+        if self.text is not None:
+            self.text.draw(img, t)
+
+
 
 # ------------------------------------------------------------------ regie: van verhaal naar shots
 class _Seg:
@@ -853,18 +1001,28 @@ def direct(story, pal):
             shots.append(QuizShot(seg.start, seg.end, sc, pal))
         elif ty == "quiz_reveal":
             shots.append(RevealShot(seg.start, seg.end, sc, pal))
+        elif ty == "map":
+            words = [w for ln in lines for w in ln]
+            shots.append(MapShot(seg.start, seg.end, dict(sc, words=words, accent=acc), pal))
+        elif ty in ("fact", "dyk_hook"):
+            words = [w for ln in lines for w in ln]
+            data = {"words": words, "emoji": sc.get("emoji"), "badge": sc.get("badge"), "accent": acc}
+            if ty == "dyk_hook":
+                data.update(size=150, emoji_px=360, cy=1080, burst=True, hero=False)
+            shots.append(FactShot(seg.start, seg.end, data, pal))
         elif ty == "cta":
             words = lines[0] if lines else [(sc.get("q1", "") + " " + sc.get("q2", ""), seg.start, seg.end)]
             chip_at = lines[1][0][1] if len(lines) > 1 else seg.start + 1.2
             shots.append(KineticShot(seg.start, seg.end, {"words": words, "cta": True, "hero": False, "size": 200,
                                                           "chip_at": chip_at, "accent": acc,
+                                                          "chip1": sc.get("chip1"),
                                                           "chip2": sc.get("follow", "Follow for daily football").upper()},
                                      pal))
         else:
             words = [w for ln in lines for w in ln] or [(sc.get("tag", ty).upper(), seg.start, seg.end)]
             shots.append(KineticShot(seg.start, seg.end, {"words": words, "accent": acc}, pal))
     for i, s in enumerate(shots):
-        s.variant = (s.variant + i) % 3
+        s.variant = (s.variant + i + pal.look) % 3
     return shots, total
 
 
@@ -978,7 +1136,10 @@ def render(story, out_path, audio_path, th=None, frames_at=None):
     def frame(i):
         t = i / FPS
         s = shot_at(t)
-        img = bd.frame(t, s.variant)
+        if getattr(s, "full", False):
+            img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+        else:
+            img = bd.frame(t, s.variant)
         s.draw(img, t)
         zoom, sx, sy, flash, chroma = camera_state(t, impacts, s)
         img = apply_camera(img, zoom, sx, sy)
