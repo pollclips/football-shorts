@@ -1,17 +1,5 @@
 [
   {
-    "date": "2026-10-28",
-    "pub": "2026-10-29",
-    "slot": "13",
-    "angle": "leader",
-    "teams": [
-      454,
-      108
-    ],
-    "match": 558550,
-    "title": "Inter stay top after beating Venezia #Shorts"
-  },
-  {
     "date": "2026-10-29",
     "pub": "2026-10-29",
     "slot": "22",
@@ -1211,5 +1199,20 @@
     ],
     "match": 575295,
     "title": "Nobody saw this coming: Liverpool beaten by Porto #Shorts"
+  },
+  {
+    "date": "2026-12-09",
+    "pub": "2026-12-10",
+    "slot": "23",
+    "kind": "recap",
+    "angle": "perfect_run",
+    "tpl": "pr3",
+    "tpl2": null,
+    "teams": [
+      57,
+      86
+    ],
+    "match": 575280,
+    "title": "Real Madrid are still perfect (6/6) #Shorts"
   }
 ]
