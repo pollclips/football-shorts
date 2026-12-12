@@ -205,6 +205,26 @@
       "sources": ["https://en.wikipedia.org/wiki/Matmata,_Tunisia",
                   "https://www.atlasobscura.com/places/matmata-underground-houses",
                   "https://www.lonelyplanet.com/articles/find-star-wars-film-sets-tunisia"]
+    },
+    {
+      "id": "fordlandia",
+      "place": "Fordlândia", "country": "Brazil", "continent": "South America",
+      "lat": -3.831, "lon": -55.498,
+      "hook": "Henry Ford built an American town in the jungle",
+      "scenes": [
+        {"emoji": "🌳", "text": "In this town, Fordlândia in Brazil's Amazon, Henry Ford started building an American town in 1928."},
+        {"emoji": "⚙️", "text": "He wanted his own rubber for Ford's cars, grown right in the rainforest."},
+        {"emoji": "🏘️", "text": "The town got American-style houses, a hospital, a swimming pool and even a golf course."},
+        {"emoji": "🌱", "text": "But the rubber trees were planted too close together, and pests and disease ruined them."},
+        {"emoji": "🏠", "text": "Ford sold it to Brazil in 1945. A few thousand people still live there today."}
+      ],
+      "cta": "Would you live in a jungle town like this?",
+      "title": "Henry Ford built an American town in the jungle 🌳",
+      "description": "In 1928 Henry Ford started Fordlândia in the Brazilian Amazon to grow rubber for his cars. The plantation failed, but people still live in the town today. Subscribe for more strange places!",
+      "hashtags": ["#shorts", "#inthistown", "#brazil", "#fordlandia", "#amazon", "#history", "#funfacts"],
+      "sources": ["https://en.wikipedia.org/wiki/Fordl%C3%A2ndia",
+                  "https://www.thecollector.com/fordlandia-ford-experiment-gone-wrong/",
+                  "https://handwiki.org/wiki/Place:Fordl%C3%A2ndia"]
     }
   ],
   "dyk": [
@@ -344,6 +364,43 @@
       "hashtags": ["#shorts", "#didyouknow", "#history", "#oxford", "#aztec", "#funfacts"],
       "sources": ["https://www.smithsonianmag.com/smart-news/university-oxford-older-than-aztec-empire-other-facts-will-change-your-perspective-history-1529607/",
                   "https://WWW.Britannica.Com/one-good-fact/what-university-is-older-than-the-aztec-empire"]
+    },
+    {
+      "id": "bananas-berries",
+      "topic": "food",
+      "hook": "Bananas are berries, but strawberries aren't",
+      "scenes": [
+        {"emoji": "🔬", "text": "Did you know that to a botanist, a banana is a berry?"},
+        {"emoji": "🌿", "text": "A true berry grows from one flower with a single ovary and has its seeds inside."},
+        {"emoji": "💡", "text": "That's why grapes, tomatoes and kiwis count as berries too."},
+        {"emoji": "🤯", "text": "Strawberries don't qualify: each flower has many ovaries."},
+        {"emoji": "👀", "text": "The tiny dots on a strawberry's skin are actually little fruits, each with one seed."}
+      ],
+      "cta": "Which fact surprised you more?",
+      "title": "Bananas are berries but strawberries aren't 🤯",
+      "description": "Botanically, a berry grows from a single ovary and keeps its seeds inside, so bananas, grapes and tomatoes qualify. Strawberries grow from many ovaries, so they are not true berries. Subscribe for a new fact every day!",
+      "hashtags": ["#shorts", "#didyouknow", "#food", "#banana", "#strawberry", "#science", "#funfacts"],
+      "sources": ["https://www.livescience.com/57477-why-are-bananas-considered-berries.html",
+                  "https://stanfordmag.org/contents/bananas-are-berries"]
+    },
+    {
+      "id": "butterfly-feet",
+      "topic": "animals",
+      "hook": "Butterflies taste with their feet",
+      "scenes": [
+        {"emoji": "🦋", "text": "Did you know butterflies taste with their feet?"},
+        {"emoji": "🔬", "text": "Their feet are covered in taste sensors called chemoreceptors."},
+        {"emoji": "🌿", "text": "When a female lands on a leaf, she can taste if it's the right plant."},
+        {"emoji": "🌱", "text": "She drums the leaf with her feet to release the plant juices."},
+        {"emoji": "💡", "text": "If it tastes right, she lays her eggs there, so her caterpillars will have food."}
+      ],
+      "cta": "Which animal fact should we do next?",
+      "title": "Butterflies taste with their feet 🦋",
+      "description": "Butterflies have taste receptors on their feet. Females use them to check if a plant is the right food for their caterpillars before laying eggs. Subscribe for a new fact every day!",
+      "hashtags": ["#shorts", "#didyouknow", "#animals", "#butterfly", "#nature", "#funfacts"],
+      "sources": ["https://www.floridamuseum.ufl.edu/exhibits/blog/butterfly-moment-how-do-they-taste/",
+                  "https://carleton.ca/biology/cu-faq/do-butterflies-really-taste-through-their-feet/",
+                  "https://www.nationalgeographic.com/animals/article/insects-butterflies-anatomy-senses-animals"]
     }
   ]
 }

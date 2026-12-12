@@ -181,11 +181,19 @@ def advice(history, st=None):
         adv["look"] = cands[day % len(cands)]
     # voetbalformaat: quiz of verslag, volgens de gemiddelde views (met voorkennis: quiz deed het beter)
     kinds = _mean_by(vids, "kind")
-    q = kinds.get("quiz", (400, 0))[0]
-    r = kinds.get("recap", (200, 0))[0]
-    adv["football_format"] = "quiz" if (q >= r or alarm) else "recap"
+    q, qn = kinds.get("quiz", (400, 0))
+    r, rn = kinds.get("recap", (200, 0))
+    measured = qn >= 3 and rn >= 3          # genoeg eigen cijfers: die winnen van de voorkennis
+    if measured:
+        adv["football_format"] = "quiz" if q >= r else "recap"
+    else:
+        adv["football_format"] = "quiz" if (q >= r or alarm) else "recap"
     if alarm:
-        adv["reasons"].append("voetbal: quiz (scoorde historisch het best)")
+        if measured:
+            adv["reasons"].append(f"voetbal: {adv['football_format']} (gemeten gemiddelde: quiz {q:.0f}, "
+                                  f"verslag {r:.0f} views)")
+        else:
+            adv["reasons"].append("voetbal: quiz (scoorde historisch het best)")
     # titelpatronen met slechte cijfers vermijden (min. 2 video's, gemiddeld < 100 views)
     tpls = _mean_by(vids, "tpl2")
     adv["avoid_tpl"] = sorted(k for k, (m, n) in tpls.items() if n >= 2 and m < 100)

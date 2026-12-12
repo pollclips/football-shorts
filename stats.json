@@ -325,6 +325,14 @@
     "voetbal: quiz (scoorde historisch het best)",
     "titels: geen patronen van de laatste 6 video's of met < 100 views"
    ]
+  },
+  {
+   "date": "2026-12-12T10:05+00:00",
+   "by": "claude",
+   "median": 0,
+   "actions": [
+    "alarm football format now follows measured views when >=3 quizzes and >=3 recaps exist (recap avg 46 vs quiz avg 1), instead of always forcing quiz"
+   ]
   }
  ],
  "updated": "2026-12-12T08:14+00:00"
