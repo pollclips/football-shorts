@@ -25,7 +25,14 @@ TOPIC_COL = {"animals": (0, 150, 70), "space": (110, 60, 200), "food": (240, 160
              "history": (190, 40, 60), "nature": (40, 170, 90), "body": (230, 60, 120), "science": (0, 120, 220)}
 
 
+# Sinds 12/12/2026 op vraag van de eigenaar: enkel voetbal (town/dyk haalden nul views).
+# Op False zetten brengt de weekrotatie terug; THEME=town/dyk werkt nog handmatig.
+FOOTBALL_ONLY = True
+
+
 def theme_for(day):
+    if FOOTBALL_ONLY:
+        return "football"
     return THEMES[day.isocalendar()[1] % 3]
 
 

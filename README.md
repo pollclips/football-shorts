@@ -1,6 +1,10 @@
 # Daily Shorts – één automatische YouTube Short per dag, drie weekthema's
 
-**Eén video per dag, online om 00:00** (Brusselse tijd). Het thema wisselt per week volgens het
+**Eén video per dag, online om 00:00** (Brusselse tijd).
+
+> **Sinds 12/12/2026: enkel voetbal** (op vraag van de eigenaar; town/dyk haalden nul views). Het formaat (quiz of verslag) volgt de gemeten views. De weekrotatie hieronder komt terug met `FOOTBALL_ONLY = False` in `shorts/facts.py`.
+
+ Het thema wisselt per week volgens het
 ISO-weeknummer van de publicatiedag (rest bij deling door 3):
 
 | Rest | Thema | Inhoud |
