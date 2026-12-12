@@ -1219,5 +1219,22 @@
     ],
     "match": null,
     "title": "Only real fans get this right: Which club has conceded the most goals? #Shorts"
+  },
+  {
+    "date": "2026-12-12",
+    "pub": "2026-12-12",
+    "slot": "00",
+    "theme": "town",
+    "kind": "town",
+    "angle": "rjukan",
+    "tpl": "town-rjukan",
+    "tpl2": null,
+    "teams": [],
+    "match": null,
+    "fact": "rjukan",
+    "continent": "Europe",
+    "topic": null,
+    "look": 1,
+    "title": "This town built giant mirrors to get sunlight ☀️"
   }
 ]
