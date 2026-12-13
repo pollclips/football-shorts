@@ -1236,5 +1236,25 @@
     "topic": null,
     "look": 1,
     "title": "This town built giant mirrors to get sunlight ☀️"
+  },
+  {
+    "date": "2026-12-13",
+    "pub": "2026-12-13",
+    "slot": "00",
+    "theme": "football",
+    "kind": "recap",
+    "angle": "big_game",
+    "tpl": "bg2",
+    "tpl2": null,
+    "teams": [
+      65,
+      61
+    ],
+    "match": 560689,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 2,
+    "title": "Full-time: Man City 3–3 Chelsea #Shorts"
   }
 ]

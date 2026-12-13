@@ -4,11 +4,15 @@
    "first_seen": "2026-12-11T23:57+00:00",
    "title": "Only real fans get this right: Which club has conceded the most goals? #Shorts",
    "published": "2026-12-11T11:36:21+00:00",
-   "views": 1,
+   "views": 0,
    "track": [
     [
      "2026-12-11T23:57+00:00",
      1
+    ],
+    [
+     "2026-12-13T06:28+00:00",
+     0
     ]
    ],
    "kind": "quiz",
@@ -265,11 +269,15 @@
    "first_seen": "2026-12-12T08:14+00:00",
    "title": "This town built giant mirrors to get sunlight ☀️",
    "published": "2026-12-12T00:01:23+00:00",
-   "views": 1,
+   "views": 0,
    "track": [
     [
      "2026-12-12T08:14+00:00",
      1
+    ],
+    [
+     "2026-12-13T06:28+00:00",
+     0
     ]
    ],
    "theme": "town",
@@ -286,8 +294,13 @@
   "median": 0,
   "n": 5,
   "target": 200,
-  "checked": "2026-12-12T15:07+00:00",
+  "checked": "2026-12-13T06:28+00:00",
   "videos": [
+   {
+    "id": "QAdTZqFiZmU",
+    "views": 0,
+    "title": "Real Madrid are still perfect (6/6) #Shorts"
+   },
    {
     "id": "lq2PBI2l4E0",
     "views": 1,
@@ -307,11 +320,6 @@
     "id": "p5grhu3Sm88",
     "views": 0,
     "title": "Milan vs Chelsea… which club has won the most games? #Shorts"
-   },
-   {
-    "id": "3C1h9mhqDFw",
-    "views": 0,
-    "title": "Full-time: Athletic 1–1 Real Madrid #Shorts"
    }
   ],
   "since": "2026-12-11T23:57+00:00"
@@ -335,5 +343,5 @@
    ]
   }
  ],
- "updated": "2026-12-12T15:07+00:00"
+ "updated": "2026-12-13T06:28+00:00"
 }
