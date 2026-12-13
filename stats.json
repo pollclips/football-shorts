@@ -287,6 +287,24 @@
    "fact": "rjukan",
    "pub": "2026-12-12",
    "slot": "00"
+  },
+  "T3D4ON5iFX4": {
+   "first_seen": "2026-12-13T22:20+00:00",
+   "title": "Full-time: Man City 3–3 Chelsea #Shorts",
+   "published": "2026-12-13T06:31:26+00:00",
+   "views": 0,
+   "track": [
+    [
+     "2026-12-13T22:20+00:00",
+     0
+    ]
+   ],
+   "theme": "football",
+   "kind": "recap",
+   "tpl": "bg2",
+   "look": 2,
+   "pub": "2026-12-13",
+   "slot": "00"
   }
  },
  "alarm": {
@@ -294,8 +312,13 @@
   "median": 0,
   "n": 5,
   "target": 200,
-  "checked": "2026-12-13T06:28+00:00",
+  "checked": "2026-12-13T22:20+00:00",
   "videos": [
+   {
+    "id": "8rwvxNBKdBU",
+    "views": 0,
+    "title": "Only real fans get this right: Which club has conceded the most goals? #Shorts"
+   },
    {
     "id": "QAdTZqFiZmU",
     "views": 0,
@@ -315,11 +338,6 @@
     "id": "zN2LpL2tMcc",
     "views": 2,
     "title": "What happened to Bayern? Bayern 3–5 Slavia Praha #Shorts"
-   },
-   {
-    "id": "p5grhu3Sm88",
-    "views": 0,
-    "title": "Milan vs Chelsea… which club has won the most games? #Shorts"
    }
   ],
   "since": "2026-12-11T23:57+00:00"
@@ -343,5 +361,5 @@
    ]
   }
  ],
- "updated": "2026-12-13T06:28+00:00"
+ "updated": "2026-12-13T22:20+00:00"
 }
