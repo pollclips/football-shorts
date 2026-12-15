@@ -323,6 +323,24 @@
    "look": 3,
    "pub": "2026-12-14",
    "slot": "00"
+  },
+  "ZF5FKlcmr9c": {
+   "first_seen": "2026-12-15T12:43+00:00",
+   "title": "Bayern lose to Hoffenheim 😳 #Shorts",
+   "published": "2026-12-15T08:02:39+00:00",
+   "views": 0,
+   "track": [
+    [
+     "2026-12-15T12:43+00:00",
+     0
+    ]
+   ],
+   "theme": "football",
+   "kind": "recap",
+   "tpl": "bl1",
+   "look": 0,
+   "pub": "2026-12-15",
+   "slot": "00"
   }
  },
  "alarm": {
@@ -330,8 +348,13 @@
   "median": 0,
   "n": 5,
   "target": 200,
-  "checked": "2026-12-14T08:59+00:00",
+  "checked": "2026-12-15T12:43+00:00",
   "videos": [
+   {
+    "id": "T3D4ON5iFX4",
+    "views": 0,
+    "title": "Full-time: Man City 3–3 Chelsea #Shorts"
+   },
    {
     "id": "rQHcCKsNVU8",
     "views": 0,
@@ -351,11 +374,6 @@
     "id": "lq2PBI2l4E0",
     "views": 1,
     "title": "Nobody saw this coming: Liverpool beaten by Porto #Shorts"
-   },
-   {
-    "id": "UBhs2TJhcag",
-    "views": 0,
-    "title": "Football quiz: which club has lost the fewest games? 🤔 #Shorts"
    }
   ],
   "since": "2026-12-11T23:57+00:00"
@@ -387,5 +405,5 @@
    ]
   }
  ],
- "updated": "2026-12-14T08:59+00:00"
+ "updated": "2026-12-15T12:43+00:00"
 }
