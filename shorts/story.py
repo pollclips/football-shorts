@@ -100,6 +100,7 @@ def comp_token(comp):
 
 
 # ------------------------------------------------------------------ kandidaten
+TITLE_MAX = 60          # regel van de eigenaar
 NEUTRAL = ("goal_fest", "top_clash", "big_game", "result")
 
 
@@ -173,8 +174,56 @@ def candidates(matches, tables, recent_team_ids):
     return out
 
 
+def with_tag(title):
+    """Voegt #Shorts toe als dat binnen TITLE_MAX past (het staat sowieso in de beschrijving)."""
+    full = f"{title} #Shorts"
+    return full if len(full) <= TITLE_MAX else title
+
+
+def open_story(angle, home, away, F, O, hs, as_, comp):
+    """Uitslag NIET verklappen in titel en haak: pas op het scorebord (reden om te blijven kijken).
+    Beste video tot nu toe was 'Barcelona vs Atlético: who won the big one?' (226 views); titels met de
+    uitslag erin haalden 0-2 views. Geeft None voor invalshoeken die al een open vraag zijn (reeksen, leider)."""
+    vs, fo = f"{home} vs {away}", f"{F} vs {O}"
+    if angle == "big_loss":
+        return {"team": F.upper(), "big": "WHAT HAPPENED?", "chip": f"VS {O.upper()}", "sub": comp,
+                "say": [L("What happened to", P(T(F), "?")), L("Did you see", "this coming?")],
+                "titles": [("ol1", f"What went wrong for {F} against {O}?"),
+                           ("ol2", f"{fo}: did you see this coming?"),
+                           ("ol3", f"{vs}: how did this happen? 😳")]}
+    if angle == "upset":
+        return {"team": None, "big": "UPSET ALERT", "chip": vs.upper(), "sub": comp,
+                "say": [L("Upset alert!"), L("Did you see", "this coming?")],
+                "titles": [("ou1", f"{vs}: did you see this coming? 😳"), ("ou2", f"{vs}: how did this happen?")]}
+    if angle == "comeback":
+        return {"team": F.upper(), "big": "LOSING AT HALF-TIME", "chip": f"VS {O.upper()}", "sub": comp,
+                "say": [L(T(F), "were losing at the break."), L("Then this happened.")],
+                "titles": [("oc1", f"{F} were losing to {O}… then this happened"),
+                           ("cb1", f"{F} were losing at half-time… then this happened"),
+                           ("oc2", f"{fo}: wait for the second half 👀")]}
+    if angle in ("thrashing", "goal_fest"):
+        return {"team": F.upper() if angle == "thrashing" else None,
+                "big": "NO MERCY" if angle == "thrashing" else "GOAL FEST",
+                "chip": f"VS {O.upper()}" if angle == "thrashing" else vs.upper(), "sub": comp,
+                "say": [L("So many goals!"), L("Guess the", "final score!")],
+                "titles": [("om1", f"{vs}: guess how many goals 🤯"), ("om2", f"How many goals in {vs}?")]}
+    if angle in ("big_game", "top_clash", "result"):
+        won = hs != as_                      # bij gelijkspel geen 'who won' (dat zou misleiden)
+        titles = [("og1", f"{vs}: how did it end? 👀"), ("og2", f"{vs}: guess the final score")]
+        if won:
+            titles.append(("og3", f"Who won {vs}?"))
+            if angle != "result":
+                titles.append(("bg3", f"{vs}: who won the big one?"))
+        return {"team": None, "big": "WHO WON?" if won else "HOW DID IT END?", "chip": vs.upper(), "sub": comp,
+                "say": [L("Who won?" if won else "How did it end?"), L("Guess the", "final score!")],
+                "titles": titles}
+    return None
+
+
 def choose(rng, options, recent_tpls):
-    """Kiest een titelvariant die de laatste tijd niet gebruikt is. options: [(sleutel, titel)]."""
+    """Kiest een titelvariant die de laatste tijd niet gebruikt is. options: [(sleutel, titel)].
+    Enkel titels van max. TITLE_MAX tekens (regel van de eigenaar); past er geen enkele, dan de kortste."""
+    options = [o for o in options if len(o[1]) <= TITLE_MAX] or [min(options, key=lambda o: len(o[1]))]
     fresh = [o for o in options if o[0] not in recent_tpls] or options
     return fresh[rng.randrange(len(fresh))]
 
@@ -317,11 +366,15 @@ def build_story(c, day, next_match, all_matches, rng, recent_tpls=()):
         q, q_say = ("Who impressed", "you most?"), L("Who impressed you most?")
         note = comp
         titles = [("rs1", f"{res} | {comp}"), ("rs2", f"Full-time: {res}")]
+    hook = {"type": "hook", "tag": date_tag, "team": team_big, "big": big, "score": scoreline, "sub": sub, "say": say}
+    teaser = open_story(angle, home, away, F, O, hs, as_, comp)
+    if teaser:
+        titles = teaser["titles"]
+        hook.update(team=teaser["team"], big=teaser["big"], score=teaser["chip"], sub=teaser["sub"],
+                    say=teaser["say"])
     tpl, title = choose(rng, titles, recent_tpls)
-    title = f"{title} #Shorts"
-
-    scenes = [{"type": "hook", "tag": date_tag, "team": team_big, "big": big, "score": scoreline,
-               "sub": sub, "say": say}]
+    title = with_tag(title)
+    scenes = [hook]
 
     # --- scorebord
     if angle == "comeback":
@@ -394,7 +447,6 @@ def build_story(c, day, next_match, all_matches, rng, recent_tpls=()):
     tags = ["#Shorts", hashtag(F)] + ([hashtag(O)] if tier(opp_team) else []) + [comp_tag, "#football", "#soccer"]
     desc = (f"{res} ({comp}). {' '.join(t[0] for t in say[0])} {sub[:1].upper() + sub[1:].rstrip(".")}. "
             f"{q[0]} {q[1]} Comment below!\n\n" + " ".join(tags))
-    title = title if len(title) <= 100 else title[:97] + "…"
     meta = {"title": title, "description": desc, "tpl": tpl,
             "tags": ["football", "soccer", comp, F, O, f"{F} vs {O}", "shorts"],
             "angle": angle, "teams": [m["homeTeam"]["id"], m["awayTeam"]["id"]], "competition": code,
@@ -434,7 +486,7 @@ def build_table_story(code, table, day, next_match, rng):
     scenes.append({"type": "cta", "q1": "Who wins", "q2": "the title?", "q3": f"{lead['name']} or {sec['name']}?",
                    "q4": "Drop it in the comments", "follow": pick(rng, FOLLOW), "captions": False,
                    "say": [L("Who wins the title?"), L("Comment below!")]})
-    meta = {"title": f"{comp} title race: {lead['name']} {gap} points clear 🏆 #Shorts",
+    meta = {"title": with_tag(f"{comp} title race: {lead['name']} {gap} points clear 🏆"),
             "description": f"{lead['name']} lead the {comp} by {gap} points. Who wins the title?\n\n"
                            f"#Shorts {comp_tag} #football #soccer",
             "tags": ["football", "soccer", comp, lead["name"], sec["name"], "shorts"],
@@ -496,7 +548,7 @@ def build_preview_story(m, table, form_h, form_a, rng, recent_tpls=()):
     tags = ["#Shorts", hashtag(home), hashtag(away), comp_tag, "#football", "#soccer"]
     desc = (f"{home} vs {away} ({comp}), {when.lower()}. Who wins? "
             f"Comment 1 for {home}, X for a draw or 2 for {away}!\n\n" + " ".join(tags))
-    meta = {"title": f"{title} #Shorts", "description": desc, "tpl": tpl,
+    meta = {"title": with_tag(title), "description": desc, "tpl": tpl,
             "tags": ["football", "soccer", comp, home, away, f"{home} vs {away}", "prediction", "shorts"],
             "angle": "preview", "teams": [m["homeTeam"]["id"], m["awayTeam"]["id"]], "competition": code,
             "focus_team": m["homeTeam"]["id"], "opp_team": m["awayTeam"]["id"],
@@ -564,7 +616,7 @@ def build_quiz_story(rows_by_comp, day, rng, recent_tpls=()):
         tags = ["#Shorts", "#footballquiz", "#quiz"] + [hashtag(o["name"]) for o in opts] + ["#football", "#soccer"]
         desc = (f"{question} {', '.join(o['name'] for o in opts)} — league games this season "
                 f"({', '.join(comps)}). Comment your answer before the reveal!\n\n" + " ".join(tags))
-        meta = {"title": f"{title} #Shorts", "description": desc, "tpl": key, "tpl2": tpl,
+        meta = {"title": with_tag(title), "description": desc, "tpl": key, "tpl2": tpl,
                 "tags": ["football", "soccer", "football quiz", "quiz"] + [o["name"] for o in opts] + ["shorts"],
                 "angle": "quiz", "teams": [o["id"] for o in opts], "competition": opts[ans]["code"],
                 "focus_team": opts[0]["id"], "opp_team": opts[1]["id"],

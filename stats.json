@@ -377,6 +377,14 @@
    "actions": [
     "alarm football format now follows measured views when >=3 quizzes and >=3 recaps exist (recap avg 46 vs quiz avg 1), instead of always forcing quiz"
    ]
+  },
+  {
+   "date": "2026-12-15T09:35+00:00",
+   "by": "claude",
+   "median": 0,
+   "actions": [
+    "recaps no longer give away the result in the title or opening hook (both clubs + open question, score revealed on the scoreboard): best video so far was 'Barcelona vs Atlético: who won the big one?' (226 views), titles containing the score mostly got 0-2; title limit of 60 characters now enforced (new title keys ol*/ou*/oc*/om*/og* for measuring)"
+   ]
   }
  ],
  "updated": "2026-12-14T08:59+00:00"
