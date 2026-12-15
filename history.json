@@ -1276,5 +1276,25 @@
     "topic": null,
     "look": 3,
     "title": "What happened to Man United? Crystal Palace 2–1 Man United #Shorts"
+  },
+  {
+    "date": "2026-12-15",
+    "pub": "2026-12-15",
+    "slot": "00",
+    "theme": "football",
+    "kind": "recap",
+    "angle": "big_loss",
+    "tpl": "bl1",
+    "tpl2": null,
+    "teams": [
+      2,
+      5
+    ],
+    "match": 565891,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 0,
+    "title": "Bayern lose to Hoffenheim 😳 #Shorts"
   }
 ]
