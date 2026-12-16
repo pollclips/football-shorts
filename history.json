@@ -1316,5 +1316,27 @@
     "topic": null,
     "look": 1,
     "title": "Tottenham vs Hull City: did you see this coming? #Shorts"
+  },
+  {
+    "date": "2026-12-17",
+    "pub": "2026-12-17",
+    "slot": "00",
+    "theme": "football",
+    "kind": "quiz",
+    "angle": "quiz",
+    "tpl": "fewest_lost",
+    "tpl2": "qt_a",
+    "teams": [
+      98,
+      66,
+      78,
+      113
+    ],
+    "match": null,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 2,
+    "title": "Football quiz: which club has lost the fewest games? 🤔"
   }
 ]
