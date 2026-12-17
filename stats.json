@@ -367,6 +367,24 @@
    "look": 1,
    "pub": "2026-12-16",
    "slot": "00"
+  },
+  "wJTbMibf2RQ": {
+   "first_seen": "2026-12-17T13:50+00:00",
+   "title": "Football quiz: which club has lost the fewest games? 🤔",
+   "published": "2026-12-16T23:08:57+00:00",
+   "views": 0,
+   "track": [
+    [
+     "2026-12-17T13:50+00:00",
+     0
+    ]
+   ],
+   "kind": "quiz",
+   "tpl": "fewest_lost",
+   "tpl2": "qt_a",
+   "pub": "2026-12-09",
+   "slot": "13",
+   "theme": "football"
   }
  },
  "alarm": {
@@ -374,8 +392,13 @@
   "median": 0,
   "n": 5,
   "target": 200,
-  "checked": "2026-12-16T23:06+00:00",
+  "checked": "2026-12-17T13:50+00:00",
   "videos": [
+   {
+    "id": "ZF5FKlcmr9c",
+    "views": 0,
+    "title": "Bayern lose to Hoffenheim 😳 #Shorts"
+   },
    {
     "id": "q3QoOjeg8VY",
     "views": 0,
@@ -395,11 +418,6 @@
     "id": "8rwvxNBKdBU",
     "views": 0,
     "title": "Only real fans get this right: Which club has conceded the most goals? #Shorts"
-   },
-   {
-    "id": "QAdTZqFiZmU",
-    "views": 0,
-    "title": "Real Madrid are still perfect (6/6) #Shorts"
    }
   ],
   "since": "2026-12-11T23:57+00:00"
@@ -431,5 +449,5 @@
    ]
   }
  ],
- "updated": "2026-12-16T23:06+00:00"
+ "updated": "2026-12-17T13:50+00:00"
 }
