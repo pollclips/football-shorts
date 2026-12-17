@@ -1338,5 +1338,27 @@
     "topic": null,
     "look": 2,
     "title": "Football quiz: which club has lost the fewest games? 🤔"
+  },
+  {
+    "date": "2026-12-17",
+    "pub": "2026-12-18",
+    "slot": "00",
+    "theme": "football",
+    "kind": "quiz",
+    "angle": "quiz",
+    "tpl": "most_lost",
+    "tpl2": "qt_f",
+    "teams": [
+      78,
+      4,
+      66,
+      98
+    ],
+    "match": null,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 3,
+    "title": "Atlético vs Dortmund… which club has lost the most games?"
   }
 ]
