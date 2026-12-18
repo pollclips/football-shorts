@@ -1360,5 +1360,25 @@
     "topic": null,
     "look": 3,
     "title": "Atlético vs Dortmund… which club has lost the most games?"
+  },
+  {
+    "date": "2026-12-19",
+    "pub": "2026-12-19",
+    "slot": "00",
+    "theme": "football",
+    "kind": "recap",
+    "angle": "thrashing",
+    "tpl": "om2",
+    "tpl2": null,
+    "teams": [
+      5890,
+      108
+    ],
+    "match": 558486,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 0,
+    "title": "How many goals in Lecce vs Inter? #Shorts"
   }
 ]
