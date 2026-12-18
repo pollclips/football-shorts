@@ -466,6 +466,14 @@
    "actions": [
     "recaps no longer give away the result in the title or opening hook (both clubs + open question, score revealed on the scoreboard): best video so far was 'Barcelona vs Atlético: who won the big one?' (226 views), titles containing the score mostly got 0-2; title limit of 60 characters now enforced (new title keys ol*/ou*/oc*/om*/og* for measuring)"
    ]
+  },
+  {
+   "date": "2026-12-18T09:34+00:00",
+   "by": "claude",
+   "median": 0,
+   "actions": [
+    "recap fallback: when the last 2 days have no matches (16-17 Dec had 0), use a recap of a big-club match (tier>=0.75) from 2-3 days earlier before falling back to a quiz (measured: recap avg 30 vs quiz avg 1 views); 'next up' now only looks from the publication day"
+   ]
   }
  ],
  "updated": "2026-12-18T05:56+00:00"

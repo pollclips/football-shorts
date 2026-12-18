@@ -163,7 +163,8 @@ def make_recap(api, days, history, rng, recent_tpls, trial, min_tier=0.0):
     focus_team = best["match"]["homeTeam" if best["focus"] == "home" else "awayTeam"]["id"]
     nxt = None
     if best["angle"] in ("perfect_run", "winless", "first_win"):
-        nxt = api.next_match(focus_team, (day + timedelta(days=1)).isoformat(), (day + timedelta(days=21)).isoformat())
+        start = max(day, days[0]) + timedelta(days=1)       # bij een oudere wedstrijd: pas vanaf de publicatiedag
+        nxt = api.next_match(focus_team, start.isoformat(), (start + timedelta(days=21)).isoformat())
     story, meta = build_story(best, day, nxt, finished_by_day[day], rng, recent_tpls)
     meta["match"] = best["match"]["id"]
     meta["kind"] = "recap"
@@ -228,8 +229,15 @@ def make_football(api, pub_day, now, history, rng, recent_tpls, trial, fmt):
         if f == "preview":
             story, meta = make_preview(api, pub_day, now, rng, recent_tpls)
         elif f == "recap":
+            first = order[0] == "recap"
             story, meta, _ = make_recap(api, [gen_day, gen_day - timedelta(days=1)], history, rng, recent_tpls, trial,
-                                        min_tier=1.0 if strict and order[0] == "recap" else 0.0)
+                                        min_tier=1.0 if strict and first else 0.0)
+            if story is None and first:
+                # Geen wedstrijden de laatste 2 dagen (midweek/winterstop): verslagen halen gemiddeld veel meer
+                # views dan quizzen (stats.json), dus eerst een verslag van 2-3 dagen terug met een grote club.
+                print("reserve: verslag van 2-3 dagen geleden")
+                story, meta, _ = make_recap(api, [gen_day - timedelta(days=2), gen_day - timedelta(days=3)], history,
+                                            rng, recent_tpls, trial, min_tier=0.75)
         elif f == "quiz":
             story, meta = make_quiz(api, pub_day, rng, recent_tpls)
         else:
