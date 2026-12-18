@@ -385,6 +385,25 @@
    "pub": "2026-12-09",
    "slot": "13",
    "theme": "football"
+  },
+  "Rs2CaRChFzs": {
+   "first_seen": "2026-12-18T05:56+00:00",
+   "title": "Atlético vs Dortmund… which club has lost the most games?",
+   "published": "2026-12-17T22:06:34+00:00",
+   "views": 0,
+   "track": [
+    [
+     "2026-12-18T05:56+00:00",
+     0
+    ]
+   ],
+   "theme": "football",
+   "kind": "quiz",
+   "tpl": "most_lost",
+   "tpl2": "qt_f",
+   "look": 3,
+   "pub": "2026-12-18",
+   "slot": "00"
   }
  },
  "alarm": {
@@ -392,8 +411,13 @@
   "median": 0,
   "n": 5,
   "target": 200,
-  "checked": "2026-12-17T20:36+00:00",
+  "checked": "2026-12-18T05:56+00:00",
   "videos": [
+   {
+    "id": "X5zPPeQYxo4",
+    "views": 0,
+    "title": "Tottenham vs Hull City: did you see this coming? #Shorts"
+   },
    {
     "id": "ZF5FKlcmr9c",
     "views": 0,
@@ -413,11 +437,6 @@
     "id": "rQHcCKsNVU8",
     "views": 0,
     "title": "This town built giant mirrors to get sunlight ☀️"
-   },
-   {
-    "id": "8rwvxNBKdBU",
-    "views": 0,
-    "title": "Only real fans get this right: Which club has conceded the most goals? #Shorts"
    }
   ],
   "since": "2026-12-11T23:57+00:00"
@@ -449,5 +468,5 @@
    ]
   }
  ],
- "updated": "2026-12-17T20:36+00:00"
+ "updated": "2026-12-18T05:56+00:00"
 }
