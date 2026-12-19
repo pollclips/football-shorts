@@ -1380,5 +1380,25 @@
     "topic": null,
     "look": 0,
     "title": "How many goals in Lecce vs Inter? #Shorts"
+  },
+  {
+    "date": "2026-12-19",
+    "pub": "2026-12-20",
+    "slot": "00",
+    "theme": "football",
+    "kind": "recap",
+    "angle": "big_loss",
+    "tpl": "ol3",
+    "tpl2": null,
+    "teams": [
+      721,
+      4
+    ],
+    "match": 565898,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 1,
+    "title": "RB Leipzig vs Dortmund: how did this happen? 😳 #Shorts"
   }
 ]
