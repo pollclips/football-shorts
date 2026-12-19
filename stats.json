@@ -390,11 +390,15 @@
    "first_seen": "2026-12-18T05:56+00:00",
    "title": "Atlético vs Dortmund… which club has lost the most games?",
    "published": "2026-12-17T22:06:34+00:00",
-   "views": 0,
+   "views": 1,
    "track": [
     [
      "2026-12-18T05:56+00:00",
      0
+    ],
+    [
+     "2026-12-19T12:48+00:00",
+     1
     ]
    ],
    "theme": "football",
@@ -404,6 +408,24 @@
    "look": 3,
    "pub": "2026-12-18",
    "slot": "00"
+  },
+  "JG_h9t4mqKg": {
+   "first_seen": "2026-12-19T12:48+00:00",
+   "title": "How many goals in Lecce vs Inter? #Shorts",
+   "published": "2026-12-18T23:40:58+00:00",
+   "views": 0,
+   "track": [
+    [
+     "2026-12-19T12:48+00:00",
+     0
+    ]
+   ],
+   "theme": "football",
+   "kind": "recap",
+   "tpl": "om2",
+   "look": 0,
+   "pub": "2026-12-19",
+   "slot": "00"
   }
  },
  "alarm": {
@@ -411,8 +433,13 @@
   "median": 0,
   "n": 5,
   "target": 200,
-  "checked": "2026-12-18T20:34+00:00",
+  "checked": "2026-12-19T12:48+00:00",
   "videos": [
+   {
+    "id": "wJTbMibf2RQ",
+    "views": 0,
+    "title": "Football quiz: which club has lost the fewest games? 🤔"
+   },
    {
     "id": "X5zPPeQYxo4",
     "views": 0,
@@ -432,11 +459,6 @@
     "id": "T3D4ON5iFX4",
     "views": 0,
     "title": "Full-time: Man City 3–3 Chelsea #Shorts"
-   },
-   {
-    "id": "rQHcCKsNVU8",
-    "views": 0,
-    "title": "This town built giant mirrors to get sunlight ☀️"
    }
   ],
   "since": "2026-12-11T23:57+00:00"
@@ -476,5 +498,5 @@
    ]
   }
  ],
- "updated": "2026-12-18T20:34+00:00"
+ "updated": "2026-12-19T12:48+00:00"
 }
