@@ -426,6 +426,24 @@
    "look": 0,
    "pub": "2026-12-19",
    "slot": "00"
+  },
+  "J9L3vss_LrA": {
+   "first_seen": "2026-12-20T00:54+00:00",
+   "title": "RB Leipzig vs Dortmund: how did this happen? 😳 #Shorts",
+   "published": "2026-12-19T23:01:25+00:00",
+   "views": 0,
+   "track": [
+    [
+     "2026-12-20T00:54+00:00",
+     0
+    ]
+   ],
+   "theme": "football",
+   "kind": "recap",
+   "tpl": "ol3",
+   "look": 1,
+   "pub": "2026-12-20",
+   "slot": "00"
   }
  },
  "alarm": {
@@ -433,8 +451,13 @@
   "median": 0,
   "n": 5,
   "target": 200,
-  "checked": "2026-12-19T18:52+00:00",
+  "checked": "2026-12-20T00:54+00:00",
   "videos": [
+   {
+    "id": "Rs2CaRChFzs",
+    "views": 1,
+    "title": "Atlético vs Dortmund… which club has lost the most games?"
+   },
    {
     "id": "wJTbMibf2RQ",
     "views": 0,
@@ -454,11 +477,6 @@
     "id": "q3QoOjeg8VY",
     "views": 0,
     "title": "What happened to Man United? Crystal Palace 2–1 Man United #Shorts"
-   },
-   {
-    "id": "T3D4ON5iFX4",
-    "views": 0,
-    "title": "Full-time: Man City 3–3 Chelsea #Shorts"
    }
   ],
   "since": "2026-12-11T23:57+00:00"
@@ -498,5 +516,5 @@
    ]
   }
  ],
- "updated": "2026-12-19T18:52+00:00"
+ "updated": "2026-12-20T00:54+00:00"
 }
