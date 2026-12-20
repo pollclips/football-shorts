@@ -431,11 +431,15 @@
    "first_seen": "2026-12-20T00:54+00:00",
    "title": "RB Leipzig vs Dortmund: how did this happen? 😳 #Shorts",
    "published": "2026-12-19T23:01:25+00:00",
-   "views": 0,
+   "views": 6,
    "track": [
     [
      "2026-12-20T00:54+00:00",
      0
+    ],
+    [
+     "2026-12-20T12:54+00:00",
+     6
     ]
    ],
    "theme": "football",
@@ -451,7 +455,7 @@
   "median": 0,
   "n": 5,
   "target": 200,
-  "checked": "2026-12-20T00:54+00:00",
+  "checked": "2026-12-20T12:54+00:00",
   "videos": [
    {
     "id": "Rs2CaRChFzs",
@@ -516,5 +520,5 @@
    ]
   }
  ],
- "updated": "2026-12-20T00:54+00:00"
+ "updated": "2026-12-20T12:54+00:00"
 }
