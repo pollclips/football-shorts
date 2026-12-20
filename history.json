@@ -1400,5 +1400,25 @@
     "topic": null,
     "look": 1,
     "title": "RB Leipzig vs Dortmund: how did this happen? 😳 #Shorts"
+  },
+  {
+    "date": "2026-12-21",
+    "pub": "2026-12-21",
+    "slot": "00",
+    "theme": "football",
+    "kind": "recap",
+    "angle": "big_game",
+    "tpl": "og2",
+    "tpl2": null,
+    "teams": [
+      57,
+      66
+    ],
+    "match": 560699,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 2,
+    "title": "Arsenal vs Man United: guess the final score #Shorts"
   }
 ]
