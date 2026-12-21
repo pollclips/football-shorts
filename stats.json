@@ -481,8 +481,13 @@
   "median": 0,
   "n": 5,
   "target": 200,
-  "checked": "2026-12-21T16:17+00:00",
+  "checked": "2026-12-21T23:04+00:00",
   "videos": [
+   {
+    "id": "J9L3vss_LrA",
+    "views": 13,
+    "title": "RB Leipzig vs Dortmund: how did this happen? 😳 #Shorts"
+   },
    {
     "id": "JG_h9t4mqKg",
     "views": 0,
@@ -502,11 +507,6 @@
     "id": "X5zPPeQYxo4",
     "views": 0,
     "title": "Tottenham vs Hull City: did you see this coming? #Shorts"
-   },
-   {
-    "id": "ZF5FKlcmr9c",
-    "views": 0,
-    "title": "Bayern lose to Hoffenheim 😳 #Shorts"
    }
   ],
   "since": "2026-12-11T23:57+00:00"
@@ -544,7 +544,16 @@
    "actions": [
     "recap fallback: when the last 2 days have no matches (16-17 Dec had 0), use a recap of a big-club match (tier>=0.75) from 2-3 days earlier before falling back to a quiz (measured: recap avg 30 vs quiz avg 1 views); 'next up' now only looks from the publication day"
    ]
+  },
+  {
+   "date": "2026-12-21T23:06+00:00",
+   "median": 0,
+   "actions": [
+    "andere vormgeving (stijl 3) dan de laatste video's",
+    "voetbal: recap (gemeten gemiddelde: quiz 1, verslag 24 views)",
+    "titels: geen patronen van de laatste 6 video's of met < 100 views"
+   ]
   }
  ],
- "updated": "2026-12-21T16:17+00:00"
+ "updated": "2026-12-21T23:04+00:00"
 }

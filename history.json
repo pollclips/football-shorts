@@ -1420,5 +1420,25 @@
     "topic": null,
     "look": 2,
     "title": "Arsenal vs Man United: guess the final score #Shorts"
+  },
+  {
+    "date": "2026-12-22",
+    "pub": "2026-12-22",
+    "slot": "00",
+    "theme": "football",
+    "kind": "recap",
+    "angle": "big_loss",
+    "tpl": "ol1",
+    "tpl2": null,
+    "teams": [
+      61,
+      58
+    ],
+    "match": 560701,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 3,
+    "title": "What went wrong for Chelsea against Aston Villa? #Shorts"
   }
 ]
