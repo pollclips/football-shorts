@@ -431,7 +431,7 @@
    "first_seen": "2026-12-20T00:54+00:00",
    "title": "RB Leipzig vs Dortmund: how did this happen? 😳 #Shorts",
    "published": "2026-12-19T23:01:25+00:00",
-   "views": 8,
+   "views": 13,
    "track": [
     [
      "2026-12-20T00:54+00:00",
@@ -444,6 +444,10 @@
     [
      "2026-12-20T20:07+00:00",
      8
+    ],
+    [
+     "2026-12-21T16:17+00:00",
+     13
     ]
    ],
    "theme": "football",
@@ -452,6 +456,24 @@
    "look": 1,
    "pub": "2026-12-20",
    "slot": "00"
+  },
+  "wNWxRXzyVTY": {
+   "first_seen": "2026-12-21T16:17+00:00",
+   "title": "Arsenal vs Man United: guess the final score #Shorts",
+   "published": "2026-12-20T23:31:12+00:00",
+   "views": 0,
+   "track": [
+    [
+     "2026-12-21T16:17+00:00",
+     0
+    ]
+   ],
+   "theme": "football",
+   "kind": "recap",
+   "tpl": "og2",
+   "look": 2,
+   "pub": "2026-12-21",
+   "slot": "00"
   }
  },
  "alarm": {
@@ -459,8 +481,13 @@
   "median": 0,
   "n": 5,
   "target": 200,
-  "checked": "2026-12-20T20:07+00:00",
+  "checked": "2026-12-21T16:17+00:00",
   "videos": [
+   {
+    "id": "JG_h9t4mqKg",
+    "views": 0,
+    "title": "How many goals in Lecce vs Inter? #Shorts"
+   },
    {
     "id": "Rs2CaRChFzs",
     "views": 1,
@@ -480,11 +507,6 @@
     "id": "ZF5FKlcmr9c",
     "views": 0,
     "title": "Bayern lose to Hoffenheim 😳 #Shorts"
-   },
-   {
-    "id": "q3QoOjeg8VY",
-    "views": 0,
-    "title": "What happened to Man United? Crystal Palace 2–1 Man United #Shorts"
    }
   ],
   "since": "2026-12-11T23:57+00:00"
@@ -524,5 +546,5 @@
    ]
   }
  ],
- "updated": "2026-12-20T20:07+00:00"
+ "updated": "2026-12-21T16:17+00:00"
 }
