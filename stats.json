@@ -479,11 +479,15 @@
    "first_seen": "2026-12-22T16:13+00:00",
    "title": "What went wrong for Chelsea against Aston Villa? #Shorts",
    "published": "2026-12-21T23:06:44+00:00",
-   "views": 1,
+   "views": 0,
    "track": [
     [
      "2026-12-22T16:13+00:00",
      1
+    ],
+    [
+     "2026-12-22T23:08+00:00",
+     0
     ]
    ],
    "theme": "football",
@@ -499,7 +503,7 @@
   "median": 0,
   "n": 5,
   "target": 200,
-  "checked": "2026-12-22T16:13+00:00",
+  "checked": "2026-12-22T23:08+00:00",
   "videos": [
    {
     "id": "J9L3vss_LrA",
@@ -573,5 +577,5 @@
    ]
   }
  ],
- "updated": "2026-12-22T16:13+00:00"
+ "updated": "2026-12-22T23:08+00:00"
 }

@@ -1440,5 +1440,25 @@
     "topic": null,
     "look": 3,
     "title": "What went wrong for Chelsea against Aston Villa? #Shorts"
+  },
+  {
+    "date": "2026-12-23",
+    "pub": "2026-12-23",
+    "slot": "00",
+    "theme": "football",
+    "kind": "recap",
+    "angle": "comeback",
+    "tpl": "cb1",
+    "tpl2": null,
+    "teams": [
+      498,
+      582
+    ],
+    "match": 567385,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 0,
+    "title": "Sporting CP were losing at half-time… then this happened"
   }
 ]
