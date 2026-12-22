@@ -1,0 +1,50 @@
+name: Promo Short (Monster Keepers)
+
+# 23-29 december 2026: één extra Short per dag voor het Roblox-spel Monster Keepers, online om 21:00 (Brussel).
+# Wordt 's ochtends doorgestuurd en bij YouTube ingepland; extra starts als vangnet (verzonden dagen worden overgeslagen).
+on:
+  schedule:
+    - cron: "5 8 23-29 12 *"
+    - cron: "5 11 23-29 12 *"
+    - cron: "5 15 23-29 12 *"
+    - cron: "35 18 23-29 12 *"
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "enkel tonen wat er zou verstuurd worden"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: promo-short
+  cancel-in-progress: false
+
+jobs:
+  promo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Promo naar Make sturen
+        env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          DRY: ${{ inputs.dry && '1' || '' }}
+        run: python -m shorts.promo_send
+      - name: Verzonden dag opslaan
+        run: |
+          git config user.name "football-shorts-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add content/promo.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Promo verstuurd $(date -u +%F)"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash -q origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && break
+            sleep $((i * 5))
+          done
