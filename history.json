@@ -1460,5 +1460,25 @@
     "topic": null,
     "look": 0,
     "title": "Sporting CP were losing at half-time… then this happened"
+  },
+  {
+    "date": "2026-12-23",
+    "pub": "2026-12-24",
+    "slot": "00",
+    "theme": "football",
+    "kind": "recap",
+    "angle": "result",
+    "tpl": "og3",
+    "tpl2": null,
+    "teams": [
+      560,
+      86
+    ],
+    "match": 564796,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 1,
+    "title": "Who won Deportivo vs Real Madrid? #Shorts"
   }
 ]
