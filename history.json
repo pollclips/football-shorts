@@ -1480,5 +1480,27 @@
     "topic": null,
     "look": 1,
     "title": "Who won Deportivo vs Real Madrid? #Shorts"
+  },
+  {
+    "date": "2026-12-24",
+    "pub": "2026-12-25",
+    "slot": "00",
+    "theme": "football",
+    "kind": "quiz",
+    "angle": "quiz",
+    "tpl": "most_draws",
+    "tpl2": "qt_c",
+    "teams": [
+      86,
+      58,
+      67,
+      66
+    ],
+    "match": null,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 2,
+    "title": "Can you guess? Which club has drawn the most games? #Shorts"
   }
 ]
