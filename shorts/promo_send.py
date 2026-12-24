@@ -27,6 +27,10 @@ def main():
         print("Geen promo-video vandaag."); return
     if today in cfg["sent"]:
         print("Promo van vandaag is al verstuurd."); return
+    # Make zet de video meteen openbaar (publish_at wordt niet gebruikt), dus pas versturen in het avondvenster.
+    local = now.astimezone(TZ)
+    if not (19 * 60 + 30 <= local.hour * 60 + local.minute) and not os.environ.get("FORCE"):
+        print("Te vroeg: promo gaat pas 's avonds (vanaf 19:30 Brussel) de deur uit."); return
     hh, mm = map(int, cfg["publish_time"].split(":"))
     d = datetime.fromisoformat(today)
     target = datetime(d.year, d.month, d.day, hh, mm, tzinfo=TZ)

@@ -1,13 +1,16 @@
 name: Promo Short (Monster Keepers)
 
 # 23-29 december 2026: één extra Short per dag voor het Roblox-spel Monster Keepers, online om 21:00 (Brussel).
-# Wordt 's ochtends doorgestuurd en bij YouTube ingepland; extra starts als vangnet (verzonden dagen worden overgeslagen).
+# Make zet de video meteen online, dus hij wordt pas 's avonds verstuurd (vanaf 19:30); extra starts als vangnet
+# omdat GitHub geplande starts vaak uren later uitvoert (verzonden dagen worden overgeslagen).
 on:
   schedule:
-    - cron: "5 8 23-29 12 *"
-    - cron: "5 11 23-29 12 *"
-    - cron: "5 15 23-29 12 *"
-    - cron: "35 18 23-29 12 *"
+    - cron: "35 18 25-29 12 *"
+    - cron: "5 19 25-29 12 *"
+    - cron: "35 19 25-29 12 *"
+    - cron: "15 20 25-29 12 *"
+    - cron: "5 21 25-29 12 *"
+    - cron: "45 21 25-29 12 *"
   workflow_dispatch:
     inputs:
       dry:
