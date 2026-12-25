@@ -1502,5 +1502,27 @@
     "topic": null,
     "look": 2,
     "title": "Can you guess? Which club has drawn the most games? #Shorts"
+  },
+  {
+    "date": "2026-12-25",
+    "pub": "2026-12-26",
+    "slot": "00",
+    "theme": "football",
+    "kind": "quiz",
+    "angle": "quiz",
+    "tpl": "most_conceded",
+    "tpl2": "qt_d",
+    "teams": [
+      4,
+      67,
+      61,
+      109
+    ],
+    "match": null,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 3,
+    "title": "99% get this wrong: which club has conceded the most goals?"
   }
 ]

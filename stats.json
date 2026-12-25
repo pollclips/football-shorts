@@ -621,7 +621,7 @@
   "median": 4,
   "n": 5,
   "target": 200,
-  "checked": "2026-12-25T15:59+00:00",
+  "checked": "2026-12-25T22:53+00:00",
   "videos": [
    {
     "id": "pYtWkDgTL7g",
@@ -693,7 +693,16 @@
     "voetbal: recap (gemeten gemiddelde: quiz 1, verslag 24 views)",
     "titels: geen patronen van de laatste 6 video's of met < 100 views"
    ]
+  },
+  {
+   "date": "2026-12-25T22:55+00:00",
+   "median": 4,
+   "actions": [
+    "andere vormgeving (stijl 3) dan de laatste video's",
+    "voetbal: recap (gemeten gemiddelde: quiz 1, verslag 20 views)",
+    "titels: geen patronen van de laatste 6 video's of met < 100 views"
+   ]
   }
  ],
- "updated": "2026-12-25T15:59+00:00"
+ "updated": "2026-12-25T22:53+00:00"
 }
