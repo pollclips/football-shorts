@@ -501,7 +501,7 @@
    "first_seen": "2026-12-23T11:51+00:00",
    "title": "Can you steal the ball from THE REAPER? 💀⚽ #roblox #shorts",
    "published": "2026-12-23T09:02:01+00:00",
-   "views": 6,
+   "views": 7,
    "track": [
     [
      "2026-12-23T11:51+00:00",
@@ -518,6 +518,10 @@
     [
      "2026-12-24T17:28+00:00",
      6
+    ],
+    [
+     "2026-12-25T15:59+00:00",
+     7
     ]
    ]
   },
@@ -614,11 +618,16 @@
  },
  "alarm": {
   "active": true,
-  "median": 0,
+  "median": 4,
   "n": 5,
   "target": 200,
-  "checked": "2026-12-25T00:09+00:00",
+  "checked": "2026-12-25T15:59+00:00",
   "videos": [
+   {
+    "id": "pYtWkDgTL7g",
+    "views": 7,
+    "title": "Can you steal the ball from THE REAPER? 💀⚽ #roblox #shorts"
+   },
    {
     "id": "InLkoqdvkTs",
     "views": 4,
@@ -638,11 +647,6 @@
     "id": "J9L3vss_LrA",
     "views": 13,
     "title": "RB Leipzig vs Dortmund: how did this happen? 😳 #Shorts"
-   },
-   {
-    "id": "JG_h9t4mqKg",
-    "views": 0,
-    "title": "How many goals in Lecce vs Inter? #Shorts"
    }
   ],
   "since": "2026-12-11T23:57+00:00"
@@ -691,5 +695,5 @@
    ]
   }
  ],
- "updated": "2026-12-25T00:09+00:00"
+ "updated": "2026-12-25T15:59+00:00"
 }
