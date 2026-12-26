@@ -1524,5 +1524,25 @@
     "topic": null,
     "look": 3,
     "title": "99% get this wrong: which club has conceded the most goals?"
+  },
+  {
+    "date": "2026-12-27",
+    "pub": "2026-12-27",
+    "slot": "00",
+    "theme": "football",
+    "kind": "recap",
+    "angle": "big_game",
+    "tpl": "bg3",
+    "tpl2": null,
+    "teams": [
+      67,
+      65
+    ],
+    "match": 560707,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 0,
+    "title": "Newcastle vs Man City: who won the big one? #Shorts"
   }
 ]
