@@ -654,11 +654,15 @@
    "first_seen": "2026-12-26T23:38+00:00",
    "title": "When GOLD RUSH starts in Monster Keepers 🤑⚽ #roblox #shorts",
    "published": "2026-12-26T22:18:56+00:00",
-   "views": 1,
+   "views": 0,
    "track": [
     [
      "2026-12-26T23:38+00:00",
      1
+    ],
+    [
+     "2026-12-27T20:42+00:00",
+     0
     ]
    ]
   },
@@ -686,7 +690,7 @@
   "median": 7,
   "n": 5,
   "target": 200,
-  "checked": "2026-12-27T14:00+00:00",
+  "checked": "2026-12-27T20:42+00:00",
   "videos": [
    {
     "id": "BLoK2T_cObw",
@@ -769,5 +773,5 @@
    ]
   }
  ],
- "updated": "2026-12-27T14:00+00:00"
+ "updated": "2026-12-27T20:42+00:00"
 }
