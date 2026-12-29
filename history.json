@@ -1584,5 +1584,25 @@
     "topic": null,
     "look": 2,
     "title": "Man United vs Nott'm Forest: how did it end? 👀 #Shorts"
+  },
+  {
+    "date": "2026-12-29",
+    "pub": "2026-12-30",
+    "slot": "00",
+    "theme": "football",
+    "kind": "recap",
+    "angle": "result",
+    "tpl": "og2",
+    "tpl2": null,
+    "teams": [
+      73,
+      397
+    ],
+    "match": 560719,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 3,
+    "title": "Tottenham vs Brighton: guess the final score #Shorts"
   }
 ]
