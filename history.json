@@ -1564,5 +1564,25 @@
     "topic": null,
     "look": 1,
     "title": "Coventry City vs Chelsea: guess the final score #Shorts"
+  },
+  {
+    "date": "2026-12-29",
+    "pub": "2026-12-29",
+    "slot": "00",
+    "theme": "football",
+    "kind": "recap",
+    "angle": "result",
+    "tpl": "og1",
+    "tpl2": null,
+    "teams": [
+      66,
+      351
+    ],
+    "match": 560703,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 2,
+    "title": "Man United vs Nott'm Forest: how did it end? 👀 #Shorts"
   }
 ]
