@@ -744,11 +744,15 @@
    "first_seen": "2026-12-30T12:19+00:00",
    "title": "Tottenham vs Brighton: guess the final score #Shorts",
    "published": "2026-12-29T22:17:11+00:00",
-   "views": 1,
+   "views": 0,
    "track": [
     [
      "2026-12-30T12:19+00:00",
      1
+    ],
+    [
+     "2026-12-30T19:55+00:00",
+     0
     ]
    ],
    "theme": "football",
@@ -764,7 +768,7 @@
   "median": 0,
   "n": 5,
   "target": 200,
-  "checked": "2026-12-30T12:19+00:00",
+  "checked": "2026-12-30T19:55+00:00",
   "videos": [
    {
     "id": "bMeddVW_aMw",
@@ -856,5 +860,5 @@
    ]
   }
  ],
- "updated": "2026-12-30T12:19+00:00"
+ "updated": "2026-12-30T19:55+00:00"
 }
