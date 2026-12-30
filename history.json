@@ -1604,5 +1604,25 @@
     "topic": null,
     "look": 3,
     "title": "Tottenham vs Brighton: guess the final score #Shorts"
+  },
+  {
+    "date": "2026-12-30",
+    "pub": "2026-12-31",
+    "slot": "00",
+    "theme": "football",
+    "kind": "recap",
+    "angle": "leader",
+    "tpl": "ld2",
+    "tpl2": null,
+    "teams": [
+      63,
+      57
+    ],
+    "match": 560712,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 0,
+    "title": "Arsenal are still top: 2–1 vs Fulham #Shorts"
   }
 ]
