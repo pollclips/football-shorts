@@ -55,11 +55,6 @@
   ],
   "queue": [
     {
-      "day": "2026-12-25",
-      "video": "monster-keepers-6.mp4",
-      "title": "Press F to knock out a MONSTER goalkeeper 💥 #roblox #shorts"
-    },
-    {
       "day": "2026-12-28",
       "video": "monster-keepers-5.mp4",
       "title": "This Roblox football game has 4 MINIGAMES ⚽🧤 #roblox #shorts"
@@ -86,6 +81,10 @@
     {
       "video": "monster-keepers-3.mp4",
       "day": "2026-12-27"
+    },
+    {
+      "video": "monster-keepers-6.mp4",
+      "at": "2026-12-30T20:26:07+00:00"
     }
   ],
   "window": "19:30-04:00"
