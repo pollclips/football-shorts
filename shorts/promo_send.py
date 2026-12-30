@@ -1,7 +1,8 @@
-"""Monster Keepers promo: one extra Short per day (content/promo.json), online at publish_time Brussels time.
+"""Monster Keepers promo Shorts (content/promo.json).
 
-Videos live on the 'promo' branch. Runs from .github/workflows/promo-short.yml; days already sent are kept
-in content/promo.json ('sent'), so a second run on the same day does nothing.
+Each run sends the next video from 'queue' to Make, which puts it online right away. Only one per evening:
+it sends between 19:30 and 04:00 Brussels time (GitHub often starts scheduled runs hours late) and at
+least 18 hours after the previous one. Sent videos move to 'sent_videos'.
 """
 import json
 import os
@@ -18,24 +19,25 @@ CFG = ROOT / "content" / "promo.json"
 TZ = ZoneInfo("Europe/Brussels")
 
 
+def in_window(local):
+    m = local.hour * 60 + local.minute
+    return m >= 19 * 60 + 30 or m < 4 * 60
+
+
 def main():
     cfg = json.loads(CFG.read_text())
     now = datetime.now(timezone.utc)
-    today = now.astimezone(TZ).date().isoformat()
-    item = next((i for i in cfg["items"] if i["day"] == today), None)
-    if not item:
-        print("Geen promo-video vandaag."); return
-    if today in cfg["sent"]:
-        print("Promo van vandaag is al verstuurd."); return
-    # Make zet de video meteen openbaar (publish_at wordt niet gebruikt), dus pas versturen in het avondvenster.
     local = now.astimezone(TZ)
-    if not (19 * 60 + 30 <= local.hour * 60 + local.minute) and not os.environ.get("FORCE"):
-        print("Te vroeg: promo gaat pas 's avonds (vanaf 19:30 Brussel) de deur uit."); return
-    hh, mm = map(int, cfg["publish_time"].split(":"))
-    d = datetime.fromisoformat(today)
-    target = datetime(d.year, d.month, d.day, hh, mm, tzinfo=TZ)
-    if target - now.astimezone(TZ) < timedelta(minutes=15):
-        target = now.astimezone(TZ) + timedelta(minutes=15)
+    queue = cfg.get("queue", [])
+    if not queue:
+        print("Alle promo-video's zijn verstuurd."); return
+    last = max((s["at"] for s in cfg["sent_videos"] if "at" in s), default=None)
+    force = bool(os.environ.get("FORCE"))
+    if last and now - datetime.fromisoformat(last) < timedelta(hours=18) and not force:
+        print("Vandaag al een promo verstuurd."); return
+    if not in_window(local) and not force:
+        print("Buiten het avondvenster (19:30-04:00 Brussel)."); return
+    item = queue[0]
     repo = os.environ.get("GITHUB_REPOSITORY", "pollclips/football-shorts")
     url = f"https://raw.githubusercontent.com/{repo}/promo/videos/{item['video']}"
     payload = {
@@ -43,9 +45,9 @@ def main():
         "title": item["title"],
         "description": cfg["description"],
         "tags": ",".join(cfg["tags"]),
-        "privacy": "private",
-        "publish_at": target.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "category_id": "20",          # Gaming
+        "privacy": "public",
+        "publish_at": "",
+        "category_id": "20",
         "made_for_kids": False,
     }
     print(json.dumps(payload, indent=2, ensure_ascii=False))
@@ -64,7 +66,8 @@ def main():
     print("Make antwoordde:", r.status_code, r.text[:300])
     if r.status_code >= 300:
         sys.exit("Make heeft de aanvraag niet aanvaard.")
-    cfg["sent"].append(today)
+    cfg["queue"] = queue[1:]
+    cfg["sent_videos"].append({"video": item["video"], "at": now.isoformat(timespec="seconds")})
     CFG.write_text(json.dumps(cfg, indent=2, ensure_ascii=False))
 
 
