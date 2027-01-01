@@ -1644,5 +1644,25 @@
     "topic": null,
     "look": 1,
     "title": "Liverpool were losing to Aston Villa… then this happened"
+  },
+  {
+    "date": "2027-01-01",
+    "pub": "2027-01-02",
+    "slot": "00",
+    "theme": "football",
+    "kind": "recap",
+    "angle": "thrashing",
+    "tpl": "om2",
+    "tpl2": null,
+    "teams": [
+      349,
+      61
+    ],
+    "match": 560718,
+    "fact": null,
+    "continent": null,
+    "topic": null,
+    "look": 2,
+    "title": "How many goals in Ipswich Town vs Chelsea? #Shorts"
   }
 ]
